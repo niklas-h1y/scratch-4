@@ -308,6 +308,16 @@ class VirtualMachine extends EventEmitter {
      * @returns {!Promise} Promise that resolves after targets are installed.
      */
     loadProject (input) {
+        if (input instanceof ArrayBuffer || ArrayBuffer.isView(input)) {
+            return JSZip.loadAsync(input).then(archive => {
+                if (archive.file('manifest.json')) return this.loadProjectSb4(input);
+                return this._loadProject(input);
+            }, () => this._loadProject(input));
+        }
+        return this._loadProject(input);
+    }
+
+    _loadProject (input) {
         if (typeof input === 'object' && !(input instanceof ArrayBuffer) &&
           !ArrayBuffer.isView(input)) {
             // If the input is an object and not any ArrayBuffer
@@ -376,14 +386,15 @@ class VirtualMachine extends EventEmitter {
         let manifest;
         try {
             manifest = JSON.parse(await manifestFile.async('string'));
-        } catch (error) {
+        } catch {
             throw new Error('Invalid SB4 project: manifest.json is not valid JSON.');
         }
         if (manifest.format !== 'scratch-4' || manifest.version !== 1) {
             throw new Error('Unsupported SB4 project format or version.');
         }
         if (!archive.file('project.json')) throw new Error('Invalid SB4 project: project.json is missing.');
-        return this.loadProject(input);
+        const archiveData = await archive.generateAsync({type: 'uint8array'});
+        return this._loadProject(archiveData);
     }
 
     /**

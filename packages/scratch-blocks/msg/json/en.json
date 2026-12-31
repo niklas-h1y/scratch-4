@@ -457,5 +457,5 @@
   "FIELD_COLOUR_HSV_BRIGHTNESS_LABEL": "Brightness",
   "FIELD_COLOUR_HSV_SATURATION_LABEL": "Saturation",
   "OPERATORS_CLAMP": "clamp %1 between %2 and %3",
-  "OPERATORS_MAP": "map %1 from %2 to %3 to %4–%5"
+  "OPERATORS_MAP": "map %1 from %2–%3 to %4–%5"
 }
