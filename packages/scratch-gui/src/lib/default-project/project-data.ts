@@ -70,7 +70,17 @@ const projectData = (translateFunction?: TranslatorFunction): object => {
                         rotationCenterY: 53
                     }
                 ],
-                sounds: [],
+                sounds: [
+                    {
+                        assetId: '83a9787d4cb6f3b7632b4ddfebf74367',
+                        name: 'Cubix Pop',
+                        dataFormat: 'wav',
+                        format: '',
+                        rate: 11025,
+                        sampleCount: 258,
+                        md5ext: '83a9787d4cb6f3b7632b4ddfebf74367.wav'
+                    }
+                ],
                 volume: 100,
                 visible: true,
                 x: 0,
