@@ -1,0 +1,19 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <g id="limbs-back">
+    <path d="M82 140 L66 164 L54 160" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M118 140 L136 168 L150 168" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 102 Q32 118 42 134" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="43" cy="136" r="6" fill="#38bdf8" stroke="#1e293b" stroke-width="4"/>
+    <path d="M152 102 Q170 86 160 68" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="159" cy="66" r="6" fill="#38bdf8" stroke="#1e293b" stroke-width="4"/>
+  </g>
+  <g id="block-body" transform="translate(0, -4) rotate(-3 100 104)">
+    <path d="M48 64 L72 64 L80 74 L104 74 L112 64 L152 64 L152 144 L112 144 L104 154 L80 154 L72 144 L48 144 Z" fill="#3b82f6" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M54 70 L69 70 L77 80 L107 80 L115 70 L146 70" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="82" cy="102" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+    <circle cx="85" cy="102" r="4" fill="#1e293b"/>
+    <circle cx="118" cy="102" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+    <circle cx="121" cy="102" r="4" fill="#1e293b"/>
+    <path d="M88 122 Q102 132 114 120" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
