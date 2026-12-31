@@ -54,7 +54,7 @@ const projectData = (translateFunction?: TranslatorFunction): object => {
             },
             {
                 isStage: false,
-                name: translator(messages.sprite, {index: 1}),
+                name: 'Cubie',
                 variables: {},
                 lists: {},
                 broadcasts: {},
@@ -62,22 +62,31 @@ const projectData = (translateFunction?: TranslatorFunction): object => {
                 currentCostume: 0,
                 costumes: [
                     {
-                        assetId: 'bcf454acf82e4504149f7ffe07081dbc',
-                        name: translator(messages.costume, {index: 1}),
+                        assetId: 'cubie-idle',
+                        name: 'Idle',
                         bitmapResolution: 1,
-                        md5ext: 'bcf454acf82e4504149f7ffe07081dbc.svg',
+                        md5ext: 'cubie-idle.svg',
                         dataFormat: 'svg',
-                        rotationCenterX: 48,
-                        rotationCenterY: 50
+                        rotationCenterX: 100,
+                        rotationCenterY: 100
                     },
                     {
-                        assetId: '0fb9be3e8397c983338cb71dc84d0b25',
-                        name: translator(messages.costume, {index: 2}),
+                        assetId: 'cubie-step',
+                        name: 'Step',
                         bitmapResolution: 1,
-                        md5ext: '0fb9be3e8397c983338cb71dc84d0b25.svg',
+                        md5ext: 'cubie-step.svg',
                         dataFormat: 'svg',
-                        rotationCenterX: 46,
-                        rotationCenterY: 53
+                        rotationCenterX: 100,
+                        rotationCenterY: 100
+                    },
+                    {
+                        assetId: 'cubie-celebrate',
+                        name: 'Celebrate',
+                        bitmapResolution: 1,
+                        md5ext: 'cubie-celebrate.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 100,
+                        rotationCenterY: 100
                     }
                 ],
                 sounds: [
