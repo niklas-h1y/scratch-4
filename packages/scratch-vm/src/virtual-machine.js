@@ -364,6 +364,29 @@ class VirtualMachine extends EventEmitter {
     }
 
     /**
+     * Load a Scratch 4 project archive. SB4 keeps the standard project.json and asset
+     * layout, adding a versioned manifest so the project data remains SB3-compatible.
+     * @param {ArrayBuffer | Uint8Array | Blob} input The SB4 archive.
+     * @returns {Promise<void>} Resolves after the project is installed.
+     */
+    async loadProjectSb4 (input) {
+        const archive = await JSZip.loadAsync(input);
+        const manifestFile = archive.file('manifest.json');
+        if (!manifestFile) throw new Error('Invalid SB4 project: manifest.json is missing.');
+        let manifest;
+        try {
+            manifest = JSON.parse(await manifestFile.async('string'));
+        } catch (error) {
+            throw new Error('Invalid SB4 project: manifest.json is not valid JSON.');
+        }
+        if (manifest.format !== 'scratch-4' || manifest.version !== 1) {
+            throw new Error('Unsupported SB4 project format or version.');
+        }
+        if (!archive.file('project.json')) throw new Error('Invalid SB4 project: project.json is missing.');
+        return this.loadProject(input);
+    }
+
+    /**
      * Load a project from the Scratch web site, by ID.
      * @param {string} id - the ID of the project to download, as a string.
      */
@@ -407,6 +430,31 @@ class VirtualMachine extends EventEmitter {
             compressionOptions: {
                 level: 6 // Tradeoff between best speed (1) and best compression (9)
             }
+        });
+    }
+
+    /**
+     * Save the current project as a Scratch 4 archive. The archive retains the
+     * Scratch 3 project and asset layout and adds a versioned SB4 manifest.
+     * @returns {Promise<Blob>} A generated .sb4 archive.
+     */
+    saveProjectSb4 () {
+        const soundDescs = serializeSounds(this.runtime);
+        const costumeDescs = serializeCostumes(this.runtime);
+        const zip = new JSZip();
+        zip.file('project.json', this.toJSON());
+        this._addFileDescsToZip(soundDescs.concat(costumeDescs), zip);
+        zip.file('manifest.json', JSON.stringify({
+            format: 'scratch-4',
+            version: 1,
+            projectFormat: 'scratch-3-compatible',
+            features: ['operator_clamp', 'operator_map']
+        }, null, 2));
+        return zip.generateAsync({
+            type: 'blob',
+            mimeType: 'application/x.scratch.sb4',
+            compression: 'DEFLATE',
+            compressionOptions: {level: 6}
         });
     }
 

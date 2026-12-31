@@ -33,7 +33,9 @@ class Scratch3OperatorsBlocks {
             operator_contains: this.contains,
             operator_mod: this.mod,
             operator_round: this.round,
-            operator_mathop: this.mathop
+            operator_mathop: this.mathop,
+            operator_clamp: this.clamp,
+            operator_map: this.map
         };
     }
 
@@ -126,6 +128,23 @@ class Scratch3OperatorsBlocks {
 
     round (args) {
         return Math.round(Cast.toNumber(args.NUM));
+    }
+
+    clamp (args) {
+        const value = Cast.toNumber(args.NUM);
+        const firstBound = Cast.toNumber(args.MIN);
+        const secondBound = Cast.toNumber(args.MAX);
+        return Math.max(Math.min(firstBound, secondBound), Math.min(Math.max(firstBound, secondBound), value));
+    }
+
+    map (args) {
+        const value = Cast.toNumber(args.VALUE);
+        const fromLow = Cast.toNumber(args.FROM_LOW);
+        const fromHigh = Cast.toNumber(args.FROM_HIGH);
+        const toLow = Cast.toNumber(args.TO_LOW);
+        const toHigh = Cast.toNumber(args.TO_HIGH);
+        if (fromLow === fromHigh) return toLow;
+        return toLow + ((value - fromLow) / (fromHigh - fromLow)) * (toHigh - toLow);
     }
 
     mathop (args) {

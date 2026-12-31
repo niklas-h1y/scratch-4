@@ -422,3 +422,35 @@ Blockly.Blocks.operator_mathop = {
     })
   },
 }
+
+Blockly.Blocks.operator_clamp = {
+  /** Block for constraining a number to a minimum and maximum. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.OPERATORS_CLAMP,
+      args0: [
+        { type: 'input_value', name: 'NUM' },
+        { type: 'input_value', name: 'MIN' },
+        { type: 'input_value', name: 'MAX' },
+      ],
+      extensions: ['colours_operators', 'output_number'],
+    })
+  },
+}
+
+Blockly.Blocks.operator_map = {
+  /** Block for mapping a number from one range to another. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.OPERATORS_MAP,
+      args0: [
+        { type: 'input_value', name: 'VALUE' },
+        { type: 'input_value', name: 'FROM_LOW' },
+        { type: 'input_value', name: 'FROM_HIGH' },
+        { type: 'input_value', name: 'TO_LOW' },
+        { type: 'input_value', name: 'TO_HIGH' },
+      ],
+      extensions: ['colours_operators', 'output_number'],
+    })
+  },
+}

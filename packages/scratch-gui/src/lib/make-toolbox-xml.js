@@ -737,6 +737,18 @@ const operators = function (isInitialSetup, isStage, targetId, colors) {
                 </shadow>
             </value>
         </block>
+        <block type="operator_clamp">
+            <value name="NUM"><shadow type="math_number"><field name="NUM">15</field></shadow></value>
+            <value name="MIN"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="MAX"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
+        </block>
+        <block type="operator_map">
+            <value name="VALUE"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+            <value name="FROM_LOW"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="FROM_HIGH"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
+            <value name="TO_LOW"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="TO_HIGH"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
         ${categorySeparator}
     </category>
     `;
