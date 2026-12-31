@@ -131,8 +131,9 @@
 
 .tab.is-selected {
     height: 90%;
-    color: $looks-secondary;
-    background-color: $ui-white;
+    color: #1D4ED8;
+    background-color: #EFF6FF;
+    border-color: #93C5FD;
     z-index: 4; /* Make sure selected is always above */
 }
 
