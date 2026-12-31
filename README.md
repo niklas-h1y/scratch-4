@@ -1,10 +1,9 @@
-# scratch-editor: The Scratch Editor Monorepo
+# Cubix: Creative Coding Editor
 
-If you'd like to use Scratch, please visit the [Scratch website](https://scratch.mit.edu/). You can build your own
-Scratch project by pressing "Create" on that website or by visiting <https://scratch.mit.edu/projects/editor/>.
+Cubix is an independent project. The upstream project and third-party components retain their own names, licenses, and attribution.
 
-This is a source code repository for the packages that make up the Scratch editor and a few additional support
-packages. Use this if you'd like to learn about how the Scratch editor works or to contribute to its development.
+Cubix is a blue-themed creative coding editor fork. This repository contains the editor packages and supporting
+modules used to build the Cubix web experience. Use this if you'd like to learn about how the Scratch editor works or to contribute to its development.
 
 ## What's in this repository?
 
