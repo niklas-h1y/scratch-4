@@ -2,6 +2,7 @@ import projectData from './project-data';
 import {TranslatorFunction} from '../../gui-config';
 
 
+import popWav from '!arraybuffer-loader!./83a9787d4cb6f3b7632b4ddfebf74367.wav?';
 import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg?';
 import cubieIdle from '!raw-loader!./cubie-idle.svg?';
 import cubieStep from '!raw-loader!./cubie-step.svg?';
@@ -28,6 +29,11 @@ const defaultProject = (translator?: TranslatorFunction) => {
         assetType: 'Project',
         dataFormat: 'JSON',
         data: JSON.stringify(projectJson)
+    }, {
+        id: '83a9787d4cb6f3b7632b4ddfebf74367',
+        assetType: 'Sound',
+        dataFormat: 'WAV',
+        data: new Uint8Array(popWav)
     }, {
         id: 'cd21514d0531fdffb22204e0ec5ed84a',
         assetType: 'ImageVector',
