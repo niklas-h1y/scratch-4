@@ -186,3 +186,18 @@ test('mathop', t => {
     t.equal(blocks.mathop({OPERATOR: 'undefined', NUM: 1}), 0);
     t.end();
 });
+
+test('clamp', t => {
+    t.equal(blocks.clamp({NUM: 5, MIN: 0, MAX: 10}), 5);
+    t.equal(blocks.clamp({NUM: 15, MIN: 0, MAX: 10}), 10);
+    t.equal(blocks.clamp({NUM: -5, MIN: 0, MAX: 10}), 0);
+    t.equal(blocks.clamp({NUM: 5, MIN: 10, MAX: 0}), 5);
+    t.end();
+});
+
+test('map', t => {
+    t.equal(blocks.map({VALUE: 5, FROM_LOW: 0, FROM_HIGH: 10, TO_LOW: 0, TO_HIGH: 100}), 50);
+    t.equal(blocks.map({VALUE: 5, FROM_LOW: 10, FROM_HIGH: 0, TO_LOW: 0, TO_HIGH: 100}), 50);
+    t.equal(blocks.map({VALUE: 5, FROM_LOW: 5, FROM_HIGH: 5, TO_LOW: 20, TO_HIGH: 80}), 20);
+    t.end();
+});
