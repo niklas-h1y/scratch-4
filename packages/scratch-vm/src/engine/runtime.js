@@ -2092,6 +2092,21 @@ class Runtime extends EventEmitter {
         this.startHats('event_whenflagclicked');
     }
 
+    /** Pause all running scripts except the script requesting the pause. */
+    pauseAllScripts () {
+        const activeThread = this.sequencer.activeThread;
+        this.threads.forEach(thread => {
+            if (thread !== activeThread) thread.isPaused = true;
+        });
+    }
+
+    /** Resume scripts paused by pauseAllScripts. */
+    resumeAllScripts () {
+        this.threads.forEach(thread => {
+            thread.isPaused = false;
+        });
+    }
+
     /**
      * Stop "everything."
      */
