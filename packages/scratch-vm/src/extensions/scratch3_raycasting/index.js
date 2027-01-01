@@ -67,8 +67,17 @@ class Scratch3Raycasting {
                     Y: {type: ArgumentType.NUMBER, defaultValue: 1}
                 }},
                 {opcode: 'rayCount', blockType: BlockType.REPORTER, text: 'raycasting ray count'}
-            ]
+            ],
+            menus: {
+                spriteMenu: {acceptReporters: false, items: '_getSpriteMenu'}
+            }
         };
+    }
+
+    _getSpriteMenu () {
+        return this.runtime.targets
+            .filter(target => !target.isStage && !target.isClone)
+            .map(target => ({text: target.sprite.name, value: target.sprite.name}));
     }
 
     _publish () {
