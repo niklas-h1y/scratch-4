@@ -23,7 +23,7 @@ class Scratch3Raycasting {
             color3: '#5B32AD',
             blocks: [
                 {opcode: 'setMap', blockType: BlockType.COMMAND, text: 'set raycasting map to [MAP]', arguments: {
-                    MAP: {type: ArgumentType.STRING, defaultValue: '111111/100001/100001/100001/111111'}
+                    MAP: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: ''}
                 }},
                 {opcode: 'setPlayer', blockType: BlockType.COMMAND, text: 'set raycasting player x [X] y [Y] angle [ANGLE]', arguments: {
                     X: {type: ArgumentType.NUMBER, defaultValue: 2.5},
