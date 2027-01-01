@@ -52,6 +52,16 @@ class Scratch3ControlBlocks {
         };
     }
 
+    restartProject () {
+        this.runtime.greenFlag();
+    }
+
+    stopIf (args, util) {
+        if (Cast.toBoolean(args.CONDITION)) {
+            util.stopThisScript();
+        }
+    }
+
     repeat (args, util) {
         const times = Math.round(Cast.toNumber(args.TIMES));
         // Initialize loop
