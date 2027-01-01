@@ -57,8 +57,17 @@ import chartsIconURL from './charts/charts.svg';
 import mathToolsIconURL from './math-tools/math-tools.svg';
 import dataIconURL from './data/data.svg';
 import presentationIconURL from './presentation/presentation.svg';
+import cubix3dIconURL from './cubix3d/cubix3d.svg';
 
 export default [
+    {
+        name: 'Cubix 3D',
+        extensionId: 'cubix3d',
+        iconURL: cubix3dIconURL,
+        insetIconURL: cubix3dIconURL,
+        description: 'Create simple 3D cubes and spheres, move and rotate them, and explore a 3D scene.',
+        featured: true
+    },
     {
         name: 'Data & Spreadsheet',
         extensionId: 'cubixdata',
