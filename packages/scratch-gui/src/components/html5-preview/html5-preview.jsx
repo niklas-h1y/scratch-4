@@ -5,7 +5,7 @@ import VM from '@scratch/scratch-vm';
 import styles from './html5-preview.css';
 
 const buildPreviewDocument = (html, css, revision) => {
-    const safeCSS = String(css).replace(/<\\/style/gi, '<\\\\/style');
+    const safeCSS = String(css).replace(/<\/style/gi, '<\\/style');
     return `<!doctype html>
 <html>
 <head>
