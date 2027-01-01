@@ -60,8 +60,17 @@ import presentationIconURL from './presentation/presentation.svg';
 import cubix3dIconURL from './cubix3d/cubix3d.svg';
 import raycastingIconURL from './raycasting/raycasting.svg';
 import easyMobileIconURL from './easy-mobile/easy-mobile.svg';
+import easyBluetoothIconURL from './easy-bluetooth/easy-bluetooth.svg';
 
 export default [
+    {
+        name: 'Easy Bluetooth',
+        extensionId: 'easybluetooth',
+        iconURL: easyBluetoothIconURL,
+        insetIconURL: easyBluetoothIconURL,
+        description: 'Connect to Bluetooth Low Energy devices, receive live data, and send text.',
+        featured: true
+    },
     {
         name: 'Easy Mobile',
         extensionId: 'easymobile',
