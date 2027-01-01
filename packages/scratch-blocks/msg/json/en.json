@@ -465,5 +465,13 @@
   "FIELD_COLOUR_HSV_BRIGHTNESS_LABEL": "Brightness",
   "FIELD_COLOUR_HSV_SATURATION_LABEL": "Saturation",
   "OPERATORS_CLAMP": "clamp %1 between %2 and %3",
-  "OPERATORS_MAP": "map %1 from %2–%3 to %4–%5"
+  "OPERATORS_MAP": "map %1 from %2–%3 to %4–%5",
+
+  "MOTION_SMOOTHMOVE": "smoothly move for %1 seconds to x: %2 y: %3",
+  "MOTION_FOLLOW": "follow sprite %1 at speed %2",
+  "MOTION_SCREENSHAKE": "shake screen for %1 seconds with intensity %2",
+  "SENSING_VISIBLE": "visible?",
+  "SENSING_MOUSEHOVERING": "mouse hovering over this sprite?",
+  "SENSING_SCRIPTSPAUSED": "are scripts paused?",
+  "SENSING_COLLISIONWITHIN": "within %2 pixels of sprite %1?"
 }
