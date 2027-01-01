@@ -82,6 +82,16 @@ Blockly.Blocks.event_whenflagclicked = {
   },
 }
 
+Blockly.Blocks.event_whenprojectstarts = {
+  /** Block for when the project starts. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.EVENT_WHENPROJECTSTARTS,
+      extensions: ['colours_event', 'shape_hat'],
+    })
+  },
+}
+
 Blockly.Blocks.event_whenstoppressed = {
   /**
    * Block for when the Stop button is clicked.
