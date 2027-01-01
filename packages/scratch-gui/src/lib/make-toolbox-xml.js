@@ -489,6 +489,8 @@ const control = function (isInitialSetup, isStage, targetId, colors) {
             </value>
         </block>
         ${blockSeparator}
+        <block type="control_stop_if"/>
+        <block type="control_restartproject"/>
         <block type="control_stop"/>
         ${blockSeparator}
         <block type="control_get_counter"/>
