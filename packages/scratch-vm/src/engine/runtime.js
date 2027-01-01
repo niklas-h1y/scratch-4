@@ -2151,6 +2151,24 @@ class Runtime extends EventEmitter {
         // Clean up threads that were told to stop during or since the last step
         this.threads = this.threads.filter(thread => !thread.isKilled);
 
+        // Detect sprite transitions across the visible stage boundary.
+        for (const target of this.targets) {
+            if (target.isStage) continue;
+            const onStage = target.x >= -Runtime.STAGE_WIDTH / 2 &&
+                target.x <= Runtime.STAGE_WIDTH / 2 &&
+                target.y >= -Runtime.STAGE_HEIGHT / 2 &&
+                target.y <= Runtime.STAGE_HEIGHT / 2;
+            if (typeof target._cubixWasOnStage === 'undefined') {
+                target._cubixWasOnStage = onStage;
+            } else if (onStage && !target._cubixWasOnStage) {
+                this.startHats('event_whenspriteenterstage', null, target);
+                target._cubixWasOnStage = onStage;
+            } else if (!onStage && target._cubixWasOnStage) {
+                this.startHats('event_whenspriteleavestage', null, target);
+                target._cubixWasOnStage = onStage;
+            }
+        }
+
         // Find all edge-activated hats, and add them to threads to be evaluated.
         for (const hatType in this._hats) {
             if (!Object.prototype.hasOwnProperty.call(this._hats, hatType)) continue;
