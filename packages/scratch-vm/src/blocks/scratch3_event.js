@@ -8,6 +8,10 @@ class Scratch3EventBlocks {
          */
         this.runtime = runtime;
 
+        this.runtime.on('PROJECT_START', () => {
+            this.runtime.startHats('event_whenprojectstarts');
+        });
+
         this.runtime.on('KEY_PRESSED', key => {
             this.runtime.startHats('event_whenkeypressed', {
                 KEY_OPTION: key
@@ -33,6 +37,9 @@ class Scratch3EventBlocks {
 
     getHats () {
         return {
+            event_whenprojectstarts: {
+                restartExistingThreads: true
+            },
             event_whenflagclicked: {
                 restartExistingThreads: true
             },
