@@ -428,6 +428,7 @@ class Stage extends React.Component {
         return (
             <StageComponent
                 canvas={this.canvas}
+                vm={vm}
                 colorInfo={this.state.colorInfo}
                 dragRef={this.setDragCanvas}
                 question={this.state.question}
