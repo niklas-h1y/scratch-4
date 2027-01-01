@@ -7,6 +7,7 @@ import meowWav from '!arraybuffer-loader!./83c36d806dc92327b9e7049a565c6bff.wav?
 import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg?';
 import costume1 from '!raw-loader!./bcf454acf82e4504149f7ffe07081dbc.svg?';
 import costume2 from '!raw-loader!./0fb9be3e8397c983338cb71dc84d0b25.svg?';
+import cubieIdle from '!raw-loader!./cubie-idle.svg?';
 
 
 declare function require (path: 'fastestsmallesttextencoderdecoder'): {TextEncoder: typeof TextEncoder};
@@ -54,6 +55,11 @@ const defaultProject = (translator?: TranslatorFunction) => {
         assetType: 'ImageVector',
         dataFormat: 'SVG',
         data: encoder.encode(costume2)
+    }, {
+        id: '33d83270ff6467895d2495d3406489f1',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(cubieIdle)
     }];
 };
 
