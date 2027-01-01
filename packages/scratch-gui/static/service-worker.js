@@ -1,5 +1,5 @@
 /* Cubix PWA service worker */
-const CACHE_NAME = 'cubix-shell-v1';
+const CACHE_NAME = 'cubix-shell-v2';
 const APP_SHELL = [
     './',
     './static/manifest.webmanifest',
