@@ -55,8 +55,26 @@ import storageIconURL from './storage/storage.svg';
 import advancedInputIconURL from './advanced-input/advanced-input.svg';
 import chartsIconURL from './charts/charts.svg';
 import mathToolsIconURL from './math-tools/math-tools.svg';
+import dataIconURL from './data/data.svg';
+import presentationIconURL from './presentation/presentation.svg';
 
 export default [
+    {
+        name: 'Data & Spreadsheet',
+        extensionId: 'data',
+        iconURL: dataIconURL,
+        insetIconURL: dataIconURL,
+        description: 'Create tables, edit cells with blocks, calculate statistics, and export CSV data.',
+        featured: true
+    },
+    {
+        name: 'Presentation Tools',
+        extensionId: 'presentation',
+        iconURL: presentationIconURL,
+        insetIconURL: presentationIconURL,
+        description: 'Create and navigate slides for interactive presentations.',
+        featured: true
+    },
     {
         name: 'Math Tools',
         extensionId: 'mathtools',
