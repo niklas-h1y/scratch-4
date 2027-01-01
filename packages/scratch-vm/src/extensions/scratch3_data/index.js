@@ -63,7 +63,7 @@ class Scratch3Data {
     exportCSV (a) {
         const t = this.tables[Cast.toString(a.ID)]; if (!t) return;
         const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
-        const csv = [t.columns, ...t.rows].map(row => row.map(quote).join(',')).join('\\r\\n');
+        const csv = [t.columns, ...t.rows].map(row => row.map(quote).join(',')).join('\r\n');
         this.runtime.emit('CUBIX_DATA_EXPORT', {id: t.id, csv});
     }
 }
