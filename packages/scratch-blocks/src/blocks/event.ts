@@ -302,3 +302,24 @@ Blockly.Blocks.event_whenkeypressed = {
     })
   },
 }
+
+
+Blockly.Blocks.event_whenspriteenterstage = {
+  /** Hat for a sprite moving onto the visible stage. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.EVENT_WHENSPRITEENTERSTAGE,
+      extensions: ['colours_event', 'shape_hat'],
+    })
+  },
+}
+
+Blockly.Blocks.event_whenspriteleavestage = {
+  /** Hat for a sprite moving off the visible stage. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.EVENT_WHENSPRITELEAVESTAGE,
+      extensions: ['colours_event', 'shape_hat'],
+    })
+  },
+}
