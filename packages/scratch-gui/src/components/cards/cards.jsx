@@ -504,6 +504,7 @@ const Cards = props => {
                             totalSteps={steps.length}
                             onCloseCards={onCloseCards}
                             onShowAll={onShowAll}
+                            onSkip={activeDeckId === 'cubix-navigation' ? onActivateDeckFactory('cubix-loops-logic') : (activeDeckId === 'cubix-loops-logic' ? onActivateDeckFactory('cubix-movement') : null)}
                             onShrinkExpandCards={onShrinkExpandCards}
                         />
                         <div className={expanded ? styles.stepBody : styles.hidden}>
