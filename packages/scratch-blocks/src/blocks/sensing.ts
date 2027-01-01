@@ -408,3 +408,44 @@ Blockly.Blocks.sensing_userid = {
     })
   },
 }
+
+
+Blockly.Blocks.sensing_visible = {
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.SENSING_VISIBLE,
+      extensions: ['colours_sensing', 'output_boolean'],
+    })
+  },
+}
+
+Blockly.Blocks.sensing_mousehovering = {
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.SENSING_MOUSEHOVERING,
+      extensions: ['colours_sensing', 'output_boolean'],
+    })
+  },
+}
+
+Blockly.Blocks.sensing_scriptspaused = {
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.SENSING_SCRIPTSPAUSED,
+      extensions: ['colours_sensing', 'output_boolean'],
+    })
+  },
+}
+
+Blockly.Blocks.sensing_collisionwithin = {
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.SENSING_COLLISIONWITHIN,
+      args0: [
+        { type: 'input_value', name: 'TARGET' },
+        { type: 'input_value', name: 'TOLERANCE' },
+      ],
+      extensions: ['colours_sensing', 'output_boolean'],
+    })
+  },
+}
