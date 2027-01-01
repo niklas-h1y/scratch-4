@@ -454,3 +454,25 @@ Blockly.Blocks.control_all_at_once = {
     })
   },
 }
+
+
+Blockly.Blocks.control_restartproject = {
+  /** Restart the project by running the green-flag sequence. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.CONTROL_RESTARTPROJECT,
+      extensions: ['colours_control', 'shape_statement'],
+    })
+  },
+}
+
+Blockly.Blocks.control_stop_if = {
+  /** Stop this script when a condition becomes true. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.CONTROL_STOP_IF,
+      args0: [{ type: 'input_value', name: 'CONDITION', check: 'Boolean' }],
+      extensions: ['colours_control', 'shape_statement'],
+    })
+  },
+}
