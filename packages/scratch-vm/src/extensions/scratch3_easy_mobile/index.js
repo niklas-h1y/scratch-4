@@ -48,6 +48,10 @@ class Scratch3EasyMobile {
                 {opcode: 'buttonPressed', blockType: BlockType.BOOLEAN, text: 'mobile button [NAME] pressed?', arguments: {
                     NAME: {type: ArgumentType.STRING, defaultValue: 'A'}
                 }},
+                {opcode: 'dpadPressed', blockType: BlockType.BOOLEAN, text: 'D-pad [NAME] [DIRECTION] pressed?', arguments: {
+                    NAME: {type: ArgumentType.STRING, defaultValue: 'D-pad'},
+                    DIRECTION: {type: ArgumentType.STRING, menu: 'directionMenu', defaultValue: 'up'}
+                }},
                 {opcode: 'whenButtonPressed', blockType: BlockType.HAT, text: 'when mobile button [NAME] pressed', isEdgeActivated: false, arguments: {
                     NAME: {type: ArgumentType.STRING, defaultValue: 'A'}
                 }},
@@ -65,7 +69,11 @@ class Scratch3EasyMobile {
                 }}
             ],
             menus: {
-                modeMenu: [{text: 'hold', value: 'hold'}, {text: 'click', value: 'click'}]
+                modeMenu: [{text: 'hold', value: 'hold'}, {text: 'click', value: 'click'}],
+                directionMenu: [
+                    {text: 'up', value: 'up'}, {text: 'down', value: 'down'},
+                    {text: 'left', value: 'left'}, {text: 'right', value: 'right'}
+                ]
             }
         };
     }
@@ -172,6 +180,11 @@ class Scratch3EasyMobile {
 
     buttonPressed (args) {
         return Boolean(this.states[Cast.toString(args.NAME)]);
+    }
+
+    dpadPressed (args) {
+        const id = Cast.toString(args.NAME) + ':' + Cast.toString(args.DIRECTION);
+        return Boolean(this.states[id]);
     }
 
     joystickX (args) {
