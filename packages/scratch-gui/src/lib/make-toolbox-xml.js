@@ -409,6 +409,8 @@ const events = function (isInitialSetup, isStage, targetId, colors) {
         ${isStage ? `
             <block type="event_whenstageclicked"/>
         ` : `
+            <block type="event_whenspriteenterstage"/>
+            <block type="event_whenspriteleavestage"/>
             <block type="event_whenthisspriteclicked"/>
         `}
         <block type="event_whenbackdropswitchesto">
