@@ -56,7 +56,7 @@ class EasyMobileControls extends React.Component {
                             const p = positions[direction];
                             const id = control.name + ':' + direction;
                             return this.renderButton(control, id, direction === 'up' ? '▲' : direction === 'down' ? '▼' : direction === 'left' ? '◀' : '▶',
-                                p[0] * s, p[1] * s, s);
+                                p[0] * s + s / 2, p[1] * s + s / 2, s);
                         })}
                     </div>;
                 }
