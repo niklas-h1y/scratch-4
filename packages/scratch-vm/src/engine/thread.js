@@ -155,6 +155,9 @@ class Thread {
          */
         this.isKilled = false;
 
+        /** Whether execution is temporarily paused by Cubix. */
+        this.isPaused = false;
+
         /**
          * Target of this thread.
          * @type {?Target}
