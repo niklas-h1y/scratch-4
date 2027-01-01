@@ -17,6 +17,7 @@ import styles from './stage.css';
 const StageComponent = props => {
     const {
         canvas,
+        vm,
         dragRef,
         isColorPicking,
         isFullScreen,
@@ -60,6 +61,7 @@ const StageComponent = props => {
                         }}
                         {...boxProps}
                     />
+                    <Cubix3DPreview vm={vm} />
                     <Box className={styles.monitorWrapper}>
                         <MonitorList
                             draggable={useEditorDragStyle}
@@ -135,6 +137,7 @@ const StageComponent = props => {
 };
 StageComponent.propTypes = {
     canvas: PropTypes.instanceOf(Element).isRequired,
+    vm: PropTypes.object.isRequired,
     colorInfo: Loupe.propTypes.colorInfo,
     dragRef: PropTypes.func,
     isColorPicking: PropTypes.bool,
