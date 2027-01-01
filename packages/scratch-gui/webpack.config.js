@@ -230,6 +230,10 @@ const buildConfig = baseConfig.clone()
                 to: 'static'
             },
             {
+                from: 'static/service-worker.js',
+                to: 'service-worker.js'
+            },
+            {
                 from: 'extensions/**',
                 to: 'static',
                 context: 'src/examples'
