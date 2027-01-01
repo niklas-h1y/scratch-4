@@ -10,6 +10,7 @@ import TargetHighlight from '../../containers/target-highlight.jsx';
 import GreenFlagOverlay from '../../containers/green-flag-overlay.jsx';
 import Cubix3DPreview from '../cubix3d-preview/cubix3d-preview.jsx';
 import RaycastingPreview from '../raycasting-preview/raycasting-preview.jsx';
+import EasyMobileControls from '../easy-mobile-controls/easy-mobile-controls.jsx';
 import Question from '../../containers/question.jsx';
 import MicIndicator from '../mic-indicator/mic-indicator.jsx';
 import {STAGE_DISPLAY_SIZES} from '../../lib/layout-constants.js';
@@ -65,6 +66,7 @@ const StageComponent = props => {
                     />
                     <Cubix3DPreview vm={vm} />
                     <RaycastingPreview vm={vm} />
+                    <EasyMobileControls vm={vm} />
                     <Box className={styles.monitorWrapper}>
                         <MonitorList
                             draggable={useEditorDragStyle}
