@@ -46,6 +46,12 @@ class Scratch3EventBlocks {
             event_whenstoppressed: {
                 restartExistingThreads: true
             },
+            event_whenspriteenterstage: {
+                restartExistingThreads: true
+            },
+            event_whenspriteleavestage: {
+                restartExistingThreads: true
+            },
             event_whenkeypressed: {
                 restartExistingThreads: false
             },
