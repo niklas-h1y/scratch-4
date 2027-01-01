@@ -123,6 +123,7 @@ class Blocks extends React.Component {
             }
         );
         this.workspace = this.ScratchBlocks.inject(this.blocks, workspaceConfig);
+        window.__cubixTutorialWorkspace = this.workspace;
         this.workspace.registerToolboxCategoryCallback(
             'VARIABLE',
             this.ScratchBlocks.ScratchVariables.getVariablesCategory
@@ -239,6 +240,9 @@ class Blocks extends React.Component {
         }
     }
     componentWillUnmount () {
+        if (window.__cubixTutorialWorkspace === this.workspace) {
+            delete window.__cubixTutorialWorkspace;
+        }
         this.detachVM();
         // Hide any open field editor and move Blockly focus to the workspace
         // root before disposing. Without this, BlockSvg.dispose() detects the
