@@ -254,6 +254,11 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
                 </value>
             </block>
             <block type="looks_nextbackdrop"/>
+            <block type="looks_switchbackdropto">
+                <value name="BACKDROP">
+                    <shadow type="text"><field name="TEXT">previous backdrop</field></shadow>
+                </value>
+            </block>
             ${blockSeparator}
             <block type="looks_changesizeby">
                 <value name="CHANGE">
