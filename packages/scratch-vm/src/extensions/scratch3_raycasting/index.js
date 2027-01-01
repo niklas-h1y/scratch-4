@@ -8,7 +8,7 @@ class Scratch3Raycasting {
         this.map = ['111111', '100001', '100001', '100001', '111111'];
         this.player = {x: 2.5, y: 2.5, angle: 0};
         this.fov = Math.PI / 3;
-        this.rayCount = 120;
+        this.rayTotal = 120;
         this.rays = [];
         this.renderEnabled = false;
         this.castRays();
@@ -147,9 +147,9 @@ class Scratch3Raycasting {
 
     castRays (args) {
         if (args && args.COUNT !== undefined) {
-            this.rayCount = Math.max(1, Math.min(720, Math.round(Cast.toNumber(args.COUNT))));
+            this.rayTotal = Math.max(1, Math.min(720, Math.round(Cast.toNumber(args.COUNT))));
         }
-        const count = this.rayCount;
+        const count = this.rayTotal;
         const start = this.player.angle - this.fov / 2;
         const step = count === 1 ? 0 : this.fov / (count - 1);
         const rays = [];
