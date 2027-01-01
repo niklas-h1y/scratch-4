@@ -52,7 +52,7 @@ class Scratch3Data {
     tableStat (a) {
         const t = this.tables[Cast.toString(a.ID)]; if (!t) return 0;
         const c = Math.floor(Cast.toNumber(a.COL)) - 1;
-        const values = t.rows.map(row => Number(row[c])).filter(Number.isFinite);
+        const values = t.rows.map(row => row[c]).filter(value => String(value).trim() !== '').map(Number).filter(Number.isFinite);
         if (!values.length) return 0;
         const stat = Cast.toString(a.STAT);
         if (stat === 'average') return values.reduce((x, y) => x + y, 0) / values.length;
