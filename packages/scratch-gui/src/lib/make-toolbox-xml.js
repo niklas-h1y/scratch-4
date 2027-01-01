@@ -402,6 +402,7 @@ const events = function (isInitialSetup, isStage, targetId, colors) {
         colors.colourPrimary
     }" secondaryColour="${colors.colourTertiary}">
         <block type="event_whenflagclicked"/>
+        <block type="event_whenstoppressed"/>
         <block type="event_whenkeypressed">
         </block>
         ${isStage ? `
