@@ -53,8 +53,17 @@ import html5InsetIconURL from './html5/html5-small.svg';
 import physicsIconURL from './physics/physics.svg';
 import storageIconURL from './storage/storage.svg';
 import advancedInputIconURL from './advanced-input/advanced-input.svg';
+import chartsIconURL from './charts/charts.svg';
 
 export default [
+    {
+        name: 'Charts',
+        extensionId: 'charts',
+        iconURL: chartsIconURL,
+        insetIconURL: chartsIconURL,
+        description: 'Create live bar, line, and pie charts from your project data.',
+        featured: true
+    },
     {
         name: 'Advanced Input',
         extensionId: 'advancedinput',
