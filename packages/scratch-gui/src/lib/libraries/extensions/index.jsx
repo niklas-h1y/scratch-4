@@ -51,8 +51,17 @@ import faceSensingInsetIconURL from './faceSensing/faceSensing-small.svg';
 import html5IconURL from './html5/html5.png.svg';
 import html5InsetIconURL from './html5/html5-small.svg';
 import physicsIconURL from './physics/physics.svg';
+import storageIconURL from './storage/storage.svg';
 
 export default [
+    {
+        name: 'Storage',
+        extensionId: 'storage',
+        iconURL: storageIconURL,
+        insetIconURL: storageIconURL,
+        description: 'Save and load data in this browser, even after closing and reopening Cubix.',
+        featured: true
+    },
     {
         name: 'Physics',
         extensionId: 'physics',
