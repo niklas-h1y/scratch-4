@@ -219,11 +219,15 @@ class Scratch3MotionBlocks {
         const distance = Math.sqrt((dx * dx) + (dy * dy));
         const speed = Math.max(0, Cast.toNumber(args.SPEED));
         if (distance > 0 && speed > 0) {
-            const step = Math.min(speed, distance);
-            util.target.setXY(
-                util.target.x + ((dx / distance) * step),
-                util.target.y + ((dy / distance) * step)
-            );
+            if (distance <= speed) {
+                util.target.setXY(target.x, target.y);
+            } else {
+                util.target.setXY(
+                    util.target.x + ((dx / distance) * speed),
+                    util.target.y + ((dy / distance) * speed)
+                );
+                util.yield();
+            }
         }
     }
 
