@@ -131,7 +131,9 @@ class TipsLibrary extends React.PureComponent {
     }
     componentDidMount () {
         window.__cubixTutorialVM = this.props.vm;
+        window.__cubixTutorialRanFlag = false;
         this.attachWorkspace();
+        this.props.vm?.addListener('targetsUpdate', this.evaluate);
         this.flagListener = () => {
             window.__cubixTutorialRanFlag = true;
             this.evaluate();
@@ -148,6 +150,7 @@ class TipsLibrary extends React.PureComponent {
             this.workspace.removeChangeListener(this.handleWorkspaceEvent);
         }
         this.props.vm?.runtime?.removeListener('PROJECT_START', this.flagListener);
+        this.props.vm?.removeListener('targetsUpdate', this.evaluate);
         delete window.__cubixTutorialVM;
     }
     attachWorkspace () {
