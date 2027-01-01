@@ -135,6 +135,19 @@ const motion = function (isInitialSetup, isStage, targetId, colors) {
             </value>
         </block>
         ${blockSeparator}
+        <block type="motion_smoothmove">
+            <value name="SECS"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+            <value name="X"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="Y"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+        <block type="motion_follow">
+            <value name="TARGET"><shadow type="motion_goto_menu"/></value>
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">3</field></shadow></value>
+        </block>
+        <block type="motion_screenshake">
+            <value name="SECS"><shadow type="math_number"><field name="NUM">0.5</field></shadow></value>
+            <value name="INTENSITY"><shadow type="math_number"><field name="NUM">8</field></shadow></value>
+        </block>
         <block type="motion_ifonedgebounce"/>
         ${blockSeparator}
         <block type="motion_setrotationstyle"/>
@@ -579,6 +592,13 @@ const sensing = function (isInitialSetup, isStage, targetId, colors) {
             <value name="KEY_OPTION">
                 <shadow type="text"><field name="TEXT">enter</field></shadow>
             </value>
+        </block>
+        <block type="sensing_visible"/>
+        <block type="sensing_mousehovering"/>
+        <block type="sensing_scriptspaused"/>
+        <block type="sensing_collisionwithin">
+            <value name="TARGET"><shadow type="sensing_touchingobjectmenu"/></value>
+            <value name="TOLERANCE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
         </block>
         <block type="sensing_mousedown"/>
         <block type="sensing_mousex"/>
