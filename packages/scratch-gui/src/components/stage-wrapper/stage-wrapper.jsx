@@ -15,7 +15,25 @@ import styles from './stage-wrapper.css';
 class StageWrapperComponent extends React.Component {
     constructor (props) {
         super(props);
-        this.state = {activeView: 'stage'};
+        this.state = {
+            activeView: 'stage',
+            html5Loaded: props.vm.extensionManager.isExtensionLoaded('html5')
+        };
+        this.handleExtensionAdded = this.handleExtensionAdded.bind(this);
+    }
+
+    componentDidMount () {
+        this.props.vm.addListener('EXTENSION_ADDED', this.handleExtensionAdded);
+    }
+
+    componentWillUnmount () {
+        this.props.vm.removeListener('EXTENSION_ADDED', this.handleExtensionAdded);
+    }
+
+    handleExtensionAdded (categoryInfo) {
+        if (categoryInfo.id === 'html5') {
+            this.setState({html5Loaded: true});
+        }
     }
 
     render () {
@@ -38,7 +56,7 @@ class StageWrapperComponent extends React.Component {
             vm,
             showHTML5Preview
         } = this.props;
-        const previewEnabled = showHTML5Preview && !isFullScreen;
+        const previewEnabled = showHTML5Preview && this.state.html5Loaded && !isFullScreen;
         const showStage = !previewEnabled || this.state.activeView === 'stage';
         return (
             <Box
