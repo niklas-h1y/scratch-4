@@ -22,7 +22,10 @@ const rotate = (point, object) => {
 class Cubix3DPreview extends React.Component {
     constructor (props) {
         super(props);
-        this.state = {scene: {objects: {}, camera: {yaw: -0.55, pitch: 0.35, zoom: 1}}};
+        this.state = {
+            scene: {objects: {}, camera: {yaw: -0.55, pitch: 0.35, zoom: 1}},
+            loaded: props.vm.extensionManager.isExtensionLoaded('cubix3d')
+        };
         this.canvas = null;
         this.drag = null;
         this.handleUpdate = this.handleUpdate.bind(this);
@@ -32,6 +35,7 @@ class Cubix3DPreview extends React.Component {
 
     componentDidMount () {
         this.props.vm.runtime.on('CUBIX_3D_UPDATE', this.handleUpdate);
+        this.props.vm.addListener('EXTENSION_ADDED', this.handleExtensionAdded);
         if (typeof ResizeObserver !== 'undefined' && this.canvas && this.canvas.parentElement) {
             this.resizeObserver = new ResizeObserver(this.draw);
             this.resizeObserver.observe(this.canvas.parentElement);
@@ -45,7 +49,12 @@ class Cubix3DPreview extends React.Component {
 
     componentWillUnmount () {
         this.props.vm.runtime.removeListener('CUBIX_3D_UPDATE', this.handleUpdate);
+        this.props.vm.removeListener('EXTENSION_ADDED', this.handleExtensionAdded);
         if (this.resizeObserver) this.resizeObserver.disconnect();
+    }
+
+    handleExtensionAdded (categoryInfo) {
+        if (categoryInfo.id === 'cubix3d') this.setState({loaded: true});
     }
 
     handleUpdate (scene) {
@@ -169,6 +178,7 @@ class Cubix3DPreview extends React.Component {
     }
 
     render () {
+        if (!this.state.loaded) return null;
         return <canvas
                 ref={node => { this.canvas = node; }}
                 className={styles.canvas}
