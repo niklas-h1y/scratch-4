@@ -298,6 +298,7 @@ CardHeader.propTypes = {
     expanded: PropTypes.bool.isRequired,
     onCloseCards: PropTypes.func.isRequired,
     onShowAll: PropTypes.func.isRequired,
+    onSkip: PropTypes.func,
     onShrinkExpandCards: PropTypes.func.isRequired,
     step: PropTypes.number,
     totalSteps: PropTypes.number
@@ -538,8 +539,9 @@ const Cards = props => {
                                             )
                                     ) : (
                                         <ImageStep
-                                            image={translateImage(steps[step].image, locale)}
+                                            image={steps[step].image ? translateImage(steps[step].image, locale) : content[activeDeckId].img}
                                             title={steps[step].title}
+                                            description={steps[step].description}
                                         />
                                     )
                             )}
