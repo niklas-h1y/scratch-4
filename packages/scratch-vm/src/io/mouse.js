@@ -5,6 +5,8 @@ class Mouse {
         this._x = 0;
         this._y = 0;
         this._isDown = false;
+        this._deltaX = 0;
+        this._deltaY = 0;
         /**
          * Reference to the owning Runtime.
          * Can be used, for example, to activate hats.
@@ -57,6 +59,8 @@ class Mouse {
      * @param  {object} data Data from DOM event.
      */
     postData (data) {
+        const previousX = this._scratchX || 0;
+        const previousY = this._scratchY || 0;
         if (data.x) {
             this._clientX = data.x;
             this._scratchX = Math.round(MathUtil.clamp(
@@ -72,6 +76,13 @@ class Mouse {
                 -180,
                 180
             ));
+        }
+        if (typeof data.x === 'number' && typeof data.y === 'number') {
+            this._deltaX = (this._scratchX || 0) - previousX;
+            this._deltaY = (this._scratchY || 0) - previousY;
+            if (this._deltaX !== 0 || this._deltaY !== 0) {
+                this.runtime.emit('CUBIX_MOUSE_MOVE');
+            }
         }
         if (typeof data.isDown !== 'undefined') {
             const previousDownState = this._isDown;
