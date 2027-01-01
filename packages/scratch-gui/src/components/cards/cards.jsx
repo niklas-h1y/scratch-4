@@ -95,7 +95,10 @@ const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, onSkip, total
                     ))}
             </div>
         ) : null}
-        <div className={styles.headerButtonsRight}>\n            {onSkip ? (\n                <button className={styles.skipButton} onClick={onSkip}>Skip lesson</button>\n            ) : null}
+        <div className={styles.headerButtonsRight}>
+            {onSkip ? (
+                <button className={styles.skipButton} onClick={onSkip}>Skip lesson</button>
+            ) : null}
             <button
                 className={styles.shrinkExpandButton}
                 onClick={onShrinkExpandCards}
@@ -223,7 +226,8 @@ const ImageStep = ({title, image, description}) => (<Fragment>
     <div className={styles.stepTitle}>
         {title}
     </div>
-    {description ? <div className={styles.stepDescription}>{description}</div> : null}\n    <div className={styles.stepImageContainer}>
+    {description ? <div className={styles.stepDescription}>{description}</div> : null}
+    <div className={styles.stepImageContainer}>
         <img
             className={styles.stepImage}
             draggable={false}
@@ -236,7 +240,8 @@ const ImageStep = ({title, image, description}) => (<Fragment>
 
 ImageStep.propTypes = {
     image: PropTypes.string.isRequired,
-    title: PropTypes.node.isRequired
+    title: PropTypes.node.isRequired,
+    description: PropTypes.node
 };
 
 const NextPrevButtons = ({isRtl, onNextStep, onPrevStep, expanded}) => {
