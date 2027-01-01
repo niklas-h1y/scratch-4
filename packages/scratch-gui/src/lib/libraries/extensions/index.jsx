@@ -61,7 +61,7 @@ import presentationIconURL from './presentation/presentation.svg';
 export default [
     {
         name: 'Data & Spreadsheet',
-        extensionId: 'data',
+        extensionId: 'cubixdata',
         iconURL: dataIconURL,
         insetIconURL: dataIconURL,
         description: 'Create tables, edit cells with blocks, calculate statistics, and export CSV data.',
@@ -69,7 +69,7 @@ export default [
     },
     {
         name: 'Presentation Tools',
-        extensionId: 'presentation',
+        extensionId: 'cubixpresentation',
         iconURL: presentationIconURL,
         insetIconURL: presentationIconURL,
         description: 'Create and navigate slides for interactive presentations.',
