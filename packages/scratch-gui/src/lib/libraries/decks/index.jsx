@@ -70,7 +70,7 @@ export default {
         category: CATEGORIES.intermediate,
         img: libraryGame,
         steps: [
-            step('game.coin', 'Add a Coin sprite', 'Choose a new sprite from the sprite library and name it “Coin”. Place it somewhere on the stage, away from your player.'),
+            step('game.coin', 'Add a Coin sprite', 'Rename your character sprite to “Player”. Then choose a new sprite from the library, name it “Coin”, and place it somewhere away from Player.'),
             step('game.score', 'Create a Score variable', 'Choose Variables → Make a Variable. Name it “Score” and make it for all sprites. Set Score to 0 when the green flag is clicked.'),
             step('game.collect', 'Let the Coin detect the player', 'Select the Coin sprite. Connect “when green flag clicked” to “show”, then add a “forever” loop with an IF using the Sensing block “touching Player?”.'),
             step('game.increment', 'Increase the score and move the Coin', 'Inside the IF, add “change Score by 1” and “go to random position”. The Coin moves away immediately, ready to be collected again.'),
