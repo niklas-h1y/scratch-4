@@ -48,8 +48,18 @@ import gdxforConnectionSmallIconURL from './gdxfor/gdxfor-small.svg';
 
 import faceSensingIconURL from './faceSensing/faceSensing.png';
 import faceSensingInsetIconURL from './faceSensing/faceSensing-small.svg';
+import html5IconURL from './html5/html5.png.svg';
+import html5InsetIconURL from './html5/html5-small.svg';
 
 export default [
+    {
+        name: 'HTML5',
+        extensionId: 'html5',
+        iconURL: html5IconURL,
+        insetIconURL: html5InsetIconURL,
+        description: 'Build HTML, style it with CSS, and run JavaScript in the isolated preview.',
+        featured: true
+    },
     {
         name: (
             <FormattedMessage
