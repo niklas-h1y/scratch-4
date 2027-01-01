@@ -476,3 +476,24 @@ Blockly.Blocks.control_stop_if = {
     })
   },
 }
+
+
+Blockly.Blocks.control_pause_scripts = {
+  /** Pause other running scripts while this script continues. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.CONTROL_PAUSE_SCRIPTS,
+      extensions: ['colours_control', 'shape_statement'],
+    })
+  },
+}
+
+Blockly.Blocks.control_resume_scripts = {
+  /** Resume scripts paused by pause scripts. */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.CONTROL_RESUME_SCRIPTS,
+      extensions: ['colours_control', 'shape_statement'],
+    })
+  },
+}
