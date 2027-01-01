@@ -57,6 +57,7 @@ class HTML5Preview extends React.Component {
         this.handleFrameLoad = this.handleFrameLoad.bind(this);
         this.handleSetHTML = this.handleSetHTML.bind(this);
         this.handleSetCSS = this.handleSetCSS.bind(this);
+        this.handleAppendHTML = this.handleAppendHTML.bind(this);
         this.handleRunJavaScript = this.handleRunJavaScript.bind(this);
         this.handleSetTitle = this.handleSetTitle.bind(this);
         this.handleClear = this.handleClear.bind(this);
@@ -66,6 +67,7 @@ class HTML5Preview extends React.Component {
         const runtime = this.props.vm.runtime;
         runtime.on('HTML5_SET_HTML', this.handleSetHTML);
         runtime.on('HTML5_SET_CSS', this.handleSetCSS);
+        runtime.on('HTML5_APPEND_HTML', this.handleAppendHTML);
         runtime.on('HTML5_RUN_JAVASCRIPT', this.handleRunJavaScript);
         runtime.on('HTML5_SET_TITLE', this.handleSetTitle);
         runtime.on('HTML5_CLEAR_PREVIEW', this.handleClear);
@@ -75,6 +77,7 @@ class HTML5Preview extends React.Component {
         const runtime = this.props.vm.runtime;
         runtime.removeListener('HTML5_SET_HTML', this.handleSetHTML);
         runtime.removeListener('HTML5_SET_CSS', this.handleSetCSS);
+        runtime.removeListener('HTML5_APPEND_HTML', this.handleAppendHTML);
         runtime.removeListener('HTML5_RUN_JAVASCRIPT', this.handleRunJavaScript);
         runtime.removeListener('HTML5_SET_TITLE', this.handleSetTitle);
         runtime.removeListener('HTML5_CLEAR_PREVIEW', this.handleClear);
@@ -103,6 +106,14 @@ class HTML5Preview extends React.Component {
         this.iframeLoaded = false;
         this.setState(state => ({
             css: String(css),
+            revision: state.revision + 1
+        }));
+    }
+
+    handleAppendHTML (html) {
+        this.iframeLoaded = false;
+        this.setState(state => ({
+            html: state.html + String(html),
             revision: state.revision + 1
         }));
     }
