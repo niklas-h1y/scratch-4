@@ -4,15 +4,15 @@ import VM from '@scratch/scratch-vm';
 
 import styles from './html5-preview.css';
 
-
 const buildPreviewDocument = (html, css, revision) => {
-    const safeCSS = String(css).replace(/<\/style/gi, '<\\/style');
+    const safeCSS = String(css).replace(/<\\/style/gi, '<\\\\/style');
     return `<!doctype html>
 <html>
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; navigate-to 'none';">
-<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="cubix-revision" content="${revision}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="cubix-revision" content="${revision}">
 <title>HTML5 Preview</title>
 <style>${safeCSS}</style>
 </head>
@@ -47,7 +47,8 @@ class HTML5Preview extends React.Component {
         this.state = {
             html: '',
             css: 'body { font-family: sans-serif; }',
-            title: 'HTML5 Preview',\n            revision: 0
+            title: 'HTML5 Preview',
+            revision: 0
         };
         this.iframe = null;
         this.iframeLoaded = false;
@@ -92,12 +93,18 @@ class HTML5Preview extends React.Component {
 
     handleSetHTML (html) {
         this.iframeLoaded = false;
-        this.setState({html: String(html)});
+        this.setState(state => ({
+            html: String(html),
+            revision: state.revision + 1
+        }));
     }
 
     handleSetCSS (css) {
         this.iframeLoaded = false;
-        this.setState({css: String(css)});
+        this.setState(state => ({
+            css: String(css),
+            revision: state.revision + 1
+        }));
     }
 
     handleRunJavaScript (code) {
@@ -125,11 +132,12 @@ class HTML5Preview extends React.Component {
     handleClear () {
         this.iframeLoaded = false;
         this.pendingScripts = [];
-        this.setState({
+        this.setState(state => ({
             html: '',
             css: '',
-            title: 'HTML5 Preview'
-        });
+            title: 'HTML5 Preview',
+            revision: state.revision + 1
+        }));
     }
 
     render () {
