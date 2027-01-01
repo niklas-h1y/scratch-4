@@ -52,8 +52,17 @@ import html5IconURL from './html5/html5.png.svg';
 import html5InsetIconURL from './html5/html5-small.svg';
 import physicsIconURL from './physics/physics.svg';
 import storageIconURL from './storage/storage.svg';
+import advancedInputIconURL from './advanced-input/advanced-input.svg';
 
 export default [
+    {
+        name: 'Advanced Input',
+        extensionId: 'advancedinput',
+        iconURL: advancedInputIconURL,
+        insetIconURL: advancedInputIconURL,
+        description: 'Read mouse movement, wheel direction, and mouse button state, with input event hats.',
+        featured: true
+    },
     {
         name: 'Storage',
         extensionId: 'storage',
