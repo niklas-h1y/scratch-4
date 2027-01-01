@@ -18,6 +18,7 @@ const builtinExtensions = {
     physics: () => require('../extensions/scratch3_physics'),
     storage: () => require('../extensions/scratch3_storage'),
     advancedinput: () => require('../extensions/scratch3_advanced_input'),
+    charts: () => require('../extensions/scratch3_charts'),
     wedo2: () => require('../extensions/scratch3_wedo2'),
     music: () => require('../extensions/scratch3_music'),
     microbit: () => require('../extensions/scratch3_microbit'),
