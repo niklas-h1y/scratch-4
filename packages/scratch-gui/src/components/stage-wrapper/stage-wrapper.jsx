@@ -22,8 +22,8 @@ class StageWrapperComponent extends React.Component {
             activeView: 'stage',
             html5Loaded: props.vm.extensionManager.isExtensionLoaded('html5'),
             chartsLoaded: props.vm.extensionManager.isExtensionLoaded('charts'),
-            dataLoaded: props.vm.extensionManager.isExtensionLoaded('data'),
-            presentationLoaded: props.vm.extensionManager.isExtensionLoaded('presentation')
+            dataLoaded: props.vm.extensionManager.isExtensionLoaded('cubixdata'),
+            presentationLoaded: props.vm.extensionManager.isExtensionLoaded('cubixpresentation')
         };
         this.handleExtensionAdded = this.handleExtensionAdded.bind(this);
     }
@@ -39,8 +39,8 @@ class StageWrapperComponent extends React.Component {
     handleExtensionAdded (categoryInfo) {
         if (categoryInfo.id === 'html5') this.setState({html5Loaded: true});
         if (categoryInfo.id === 'charts') this.setState({chartsLoaded: true});
-        if (categoryInfo.id === 'data') this.setState({dataLoaded: true});
-        if (categoryInfo.id === 'presentation') this.setState({presentationLoaded: true});
+        if (categoryInfo.id === 'cubixdata') this.setState({dataLoaded: true});
+        if (categoryInfo.id === 'cubixpresentation') this.setState({presentationLoaded: true});
     }
 
     render () {
