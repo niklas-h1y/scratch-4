@@ -15,7 +15,6 @@ import leftArrow from './icon--prev.svg';
 import helpIcon from '../../lib/assets/icon--tutorials.svg';
 import closeIcon from './icon--close.svg';
 
-import {translateVideo} from '../../lib/libraries/decks/translate-video.js';
 import {translateImage} from '../../lib/libraries/decks/translate-image.js';
 
 import {KEY} from '../../lib/navigation-keys.js';
@@ -138,88 +137,6 @@ const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, onSkip, total
             </button>
         </div>
     </div>);
-};
-
-class VideoStep extends React.Component {
-
-    componentDidMount () {
-        const script = document.createElement('script');
-        script.src = `https://fast.wistia.com/embed/medias/${this.props.video}.jsonp`;
-        script.async = true;
-        script.setAttribute('id', 'wistia-video-content');
-        document.body.appendChild(script);
-
-        const script2 = document.createElement('script');
-        script2.src = 'https://fast.wistia.com/assets/external/E-v1.js';
-        script2.async = true;
-        script2.setAttribute('id', 'wistia-video-api');
-        document.body.appendChild(script2);
-
-        // The Wistia API doesn't provide a callback for when the video is ready,
-        // so we use the global _wq queue that Wistia provides for this purpose.
-        // See the below for more details.
-        // https://docs.wistia.com/docs/javascript-player-api#with-standard-embeds
-        window._wq = window._wq || [];
-        window._wq.push({
-            id: this.props.video,
-            onReady: video => {
-                if (video) {
-                    video.focus();
-                }
-            }});
-
-    }
-
-    // We use the Wistia API here to update or pause the video dynamically:
-    // https://wistia.com/support/developers/player-api
-    componentDidUpdate (prevProps) {
-        // Ensure the wistia API is loaded and available
-        if (!(window.Wistia && window.Wistia.api)) return;
-
-        // Get a handle on the currently loaded video
-        const video = window.Wistia.api(prevProps.video);
-
-        // Reset the video source if a new video has been chosen from the library
-        if (prevProps.video !== this.props.video) {
-            video.replaceWith(this.props.video);
-        }
-
-        // Pause the video if the modal is being shrunken
-        if (!this.props.expanded) {
-            video.pause();
-        }
-    }
-
-    componentWillUnmount () {
-        const script = document.getElementById('wistia-video-content');
-        script.parentNode.removeChild(script);
-
-        const script2 = document.getElementById('wistia-video-api');
-        script2.parentNode.removeChild(script2);
-
-        // Clean up the _wq queue to prevent old callbacks from firing
-        // if the component is unmounted before the video is ready
-        window._wq = window._wq.filter(video => video.id !== this.props.video);
-    }
-
-    render () {
-        return (
-            <div className={styles.stepVideo}>
-                <div
-                    className={`wistia_embed wistia_async_${this.props.video}`}
-                    id="video-div"
-                    style={{height: `257px`, width: `466px`}}
-                >
-                    &nbsp;
-                </div>
-            </div>
-        );
-    }
-}
-
-VideoStep.propTypes = {
-    expanded: PropTypes.bool.isRequired,
-    video: PropTypes.string.isRequired
 };
 
 const ImageStep = ({title, image, description}) => (<Fragment>
@@ -523,27 +440,11 @@ const Cards = props => {
                                         onShowAll={onShowAll}
                                     />
                                 ) :
-                                    steps[step].video ? (
-                                        showVideos ?
-                                            (
-                                                <VideoStep
-                                                    dragging={dragging}
-                                                    expanded={expanded}
-                                                    video={translateVideo(steps[step].video, locale)}
-                                                />
-                                            ) : (
-                                                <ImageStep
-                                                    image={content[activeDeckId].img}
-                                                    title={content[activeDeckId].name}
-                                                />
-                                            )
-                                    ) : (
-                                        <ImageStep
-                                            image={steps[step].image ? translateImage(steps[step].image, locale) : content[activeDeckId].img}
-                                            title={steps[step].title}
-                                            description={steps[step].description}
-                                        />
-                                    )
+                                    <ImageStep
+                                        image={steps[step].image ? translateImage(steps[step].image, locale) : content[activeDeckId].img}
+                                        title={steps[step].title}
+                                        description={steps[step].description}
+                                    />
                             )}
                             {steps[step].trackingPixel && steps[step].trackingPixel}
                         </div>
