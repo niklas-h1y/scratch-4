@@ -227,12 +227,22 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
                 </value>
             </block>
             <block type="looks_nextbackdrop"/>
+            <block type="looks_switchbackdropto">
+                <value name="BACKDROP">
+                    <shadow type="text"><field name="TEXT">previous backdrop</field></shadow>
+                </value>
+            </block>
         ` : `
             <block id="${targetId}_switchcostumeto" type="looks_switchcostumeto">
                 <value name="COSTUME">
                     <shadow type="looks_costume">
                         <field name="COSTUME">${costumeName}</field>
                     </shadow>
+                </value>
+            </block>
+            <block type="looks_switchcostumeto">
+                <value name="COSTUME">
+                    <shadow type="text"><field name="TEXT">previous costume</field></shadow>
                 </value>
             </block>
             <block type="looks_nextcostume"/>
@@ -280,6 +290,7 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
         ${isStage ? '' : `
             <block type="looks_show"/>
             <block type="looks_hide"/>
+            <block type="looks_hideallsprites"/>
         ${blockSeparator}
             <block type="looks_gotofrontback"/>
             <block type="looks_goforwardbackwardlayers">
@@ -382,6 +393,15 @@ const events = function (isInitialSetup, isStage, targetId, colors) {
         `}
         <block type="event_whenbackdropswitchesto">
         </block>
+        ${isStage ? '' : `
+            <block type="event_whentouchingobject">
+                <value name="TOUCHINGOBJECTMENU">
+                    <shadow type="event_touchingobjectmenu">
+                        <field name="TOUCHINGOBJECTMENU">_mouse_</field>
+                    </shadow>
+                </value>
+            </block>
+        `}
         ${blockSeparator}
         <block type="event_whengreaterthan">
             <value name="VALUE">
@@ -440,9 +460,21 @@ const control = function (isInitialSetup, isStage, targetId, colors) {
         <block type="control_if_else"/>
         <block id="wait_until" type="control_wait_until"/>
         <block id="repeat_until" type="control_repeat_until"/>
+        <block type="control_while"/>
+        <block type="control_for_each">
+            <value name="VALUE">
+                <shadow type="math_whole_number">
+                    <field name="NUM">10</field>
+                </shadow>
+            </value>
+        </block>
         ${blockSeparator}
         <block type="control_stop"/>
         ${blockSeparator}
+        <block type="control_get_counter"/>
+        <block type="control_incr_counter"/>
+        <block type="control_clear_counter"/>
+        <block type="control_all_at_once"/>
         ${isStage ? `
             <block type="control_create_clone_of">
                 <value name="CLONE_OPTION">
