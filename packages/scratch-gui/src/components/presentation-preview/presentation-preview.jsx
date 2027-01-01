@@ -12,9 +12,9 @@ class PresentationPreview extends React.Component {
     move (delta) { this.setState(state => ({current: Math.max(0, Math.min(state.slides.length - 1, state.current + delta))})); }
     render () {
         const slide = this.state.slides[this.state.current];
-        return <div className={styles.root}>
-            <header className={styles.header}><div><h2>Presentation Tools</h2><p>Build slides with the Presentation Tools blocks.</p></div><span>{this.state.slides.length} slides</span></header>
-            {slide ? <><div className={styles.slide} style={{background: slide.background || '#fff'}}><h1>{slide.title}</h1><p>{slide.text}</p></div><nav className={styles.controls}><button type="button" disabled={this.state.current === 0} onClick={() => this.move(-1)}>Previous</button><span>Slide {this.state.current + 1} of {this.state.slides.length}</span><button type="button" disabled={this.state.current >= this.state.slides.length - 1} onClick={() => this.move(1)}>Next</button></nav></> :
+        return <div className={this.state.presenting ? styles.presenting : styles.root}>
+            {!this.state.presenting ? <header className={styles.header}><div><h2>Presentation Tools</h2><p>Build slides with the Presentation Tools blocks.</p></div><span>{this.state.slides.length} slides</span></header> : null}
+            {slide ? <><div className={styles.slide} style={{background: slide.background || '#fff'}}><h1>{slide.title}</h1><p>{slide.text}</p></div><nav className={styles.controls}>{this.state.presenting ? <button type='button' onClick={() => this.setState({presenting: false})}>Exit presentation</button> : null}<button type="button" disabled={this.state.current === 0} onClick={() => this.move(-1)}>Previous</button><span>Slide {this.state.current + 1} of {this.state.slides.length}</span><button type="button" disabled={this.state.current >= this.state.slides.length - 1} onClick={() => this.move(1)}>Next</button></nav></> :
             <div className={styles.empty}><strong>No slides yet</strong><p>Load Presentation Tools and use “add slide” to create your first slide.</p></div>}
         </div>;
     }
