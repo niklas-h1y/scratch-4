@@ -20,7 +20,6 @@ import {
 
 import CardsComponent from '../components/cards/cards.jsx';
 import {loadImageData} from '../lib/libraries/decks/translate-image.js';
-import {PLATFORM} from '../lib/platform.js';
 import {selectAnalyticsEventHandler} from '../lib/analytics';
 
 class Cards extends React.Component {
@@ -54,10 +53,6 @@ class Cards extends React.Component {
         const props = {
             ...this.props,
             onNextStep: this.handleNextStep,
-            // Assume user is offline and don't attempt to
-            // download and show videos
-            showVideos: this.props.platform !== PLATFORM.DESKTOP &&
-                this.props.platform !== PLATFORM.ANDROID
         };
         return (
             <CardsComponent {...props} />
