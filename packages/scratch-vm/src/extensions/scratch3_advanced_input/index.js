@@ -1,6 +1,4 @@
-const ArgumentType = require('../../extension-support/argument-type');
 const BlockType = require('../../extension-support/block-type');
-const Cast = require('../../util/cast');
 
 class Scratch3AdvancedInput {
     constructor (runtime) {
@@ -42,11 +40,6 @@ class Scratch3AdvancedInput {
                     blockType: BlockType.BOOLEAN,
                     text: 'mouse button is down?'
                 },
-                {
-                    opcode: 'mouseMoved',
-                    blockType: BlockType.BOOLEAN,
-                    text: 'mouse moved?'
-                },
                 {opcode: 'whenMouseMoves', blockType: BlockType.HAT, text: 'when mouse moves', isEdgeActivated: false},
                 {opcode: 'whenMouseWheel', blockType: BlockType.HAT, text: 'when mouse wheel scrolls', isEdgeActivated: false}
             ]
@@ -75,11 +68,6 @@ class Scratch3AdvancedInput {
 
     mouseButtonDown () {
         return this.runtime.ioDevices.mouse.getIsDown();
-    }
-
-    mouseMoved () {
-        const mouse = this.runtime.ioDevices.mouse;
-        return Boolean(mouse._deltaX || mouse._deltaY);
     }
 }
 
