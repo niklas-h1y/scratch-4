@@ -9,6 +9,7 @@ import StageHeader from '../../containers/stage-header.jsx';
 import Stage from '../../containers/stage.jsx';
 import Loader from '../loader/loader.jsx';
 import HTML5Preview from '../html5-preview/html5-preview.jsx';
+import ChartPreview from '../chart-preview/chart-preview.jsx';
 
 import styles from './stage-wrapper.css';
 
@@ -17,7 +18,8 @@ class StageWrapperComponent extends React.Component {
         super(props);
         this.state = {
             activeView: 'stage',
-            html5Loaded: props.vm.extensionManager.isExtensionLoaded('html5')
+            html5Loaded: props.vm.extensionManager.isExtensionLoaded('html5'),
+            chartsLoaded: props.vm.extensionManager.isExtensionLoaded('charts')
         };
         this.handleExtensionAdded = this.handleExtensionAdded.bind(this);
     }
@@ -31,9 +33,8 @@ class StageWrapperComponent extends React.Component {
     }
 
     handleExtensionAdded (categoryInfo) {
-        if (categoryInfo.id === 'html5') {
-            this.setState({html5Loaded: true});
-        }
+        if (categoryInfo.id === 'html5') this.setState({html5Loaded: true});
+        if (categoryInfo.id === 'charts') this.setState({chartsLoaded: true});
     }
 
     render () {
@@ -56,8 +57,9 @@ class StageWrapperComponent extends React.Component {
             vm,
             showHTML5Preview
         } = this.props;
-        const previewEnabled = showHTML5Preview && this.state.html5Loaded && !isFullScreen;
-        const showStage = !previewEnabled || this.state.activeView === 'stage';
+        const htmlPreviewEnabled = showHTML5Preview && this.state.html5Loaded && !isFullScreen;
+        const chartsPreviewEnabled = this.state.chartsLoaded && !isFullScreen;
+        const showStage = (!htmlPreviewEnabled && !chartsPreviewEnabled) || this.state.activeView === 'stage';
         return (
             <Box
                 className={classNames(
@@ -83,7 +85,7 @@ class StageWrapperComponent extends React.Component {
                         vm={vm}
                     />
                 </Box>
-                {previewEnabled ? <div className={styles.previewTabs} role="tablist" aria-label="Preview">
+                {(htmlPreviewEnabled || chartsPreviewEnabled) ? <div className={styles.previewTabs} role="tablist" aria-label="Preview">
                     <button
                         type="button"
                         role="tab"
@@ -93,15 +95,20 @@ class StageWrapperComponent extends React.Component {
                     >
                         Stage
                     </button>
-                    <button
+                    {htmlPreviewEnabled ? <button
                         type="button"
                         role="tab"
-                        aria-selected={!showStage}
-                        className={classNames(styles.previewTab, {[styles.activePreviewTab]: !showStage})}
+                        aria-selected={this.state.activeView === 'html5'}
+                        className={classNames(styles.previewTab, {[styles.activePreviewTab]: this.state.activeView === 'html5'})}
                         onClick={() => this.setState({activeView: 'html5'})}
-                    >
-                        HTML Preview
-                    </button>
+                    >HTML Preview</button> : null}
+                    {chartsPreviewEnabled ? <button
+                        type="button"
+                        role="tab"
+                        aria-selected={this.state.activeView === 'charts'}
+                        className={classNames(styles.previewTab, {[styles.activePreviewTab]: this.state.activeView === 'charts'})}
+                        onClick={() => this.setState({activeView: 'charts'})}
+                    >Charts</button> : null}
                 </div> : null}
                 <Box
                     className={styles.stageCanvasWrapper}
@@ -110,13 +117,16 @@ class StageWrapperComponent extends React.Component {
                 >
                     {isRendererSupported ? <Stage stageSize={stageSize} vm={vm} /> : null}
                 </Box>
-                {previewEnabled ? <div
+                {htmlPreviewEnabled ? <div
                     className={styles.htmlPreviewWrapper}
-                    style={{display: showStage ? 'none' : 'block'}}
-                    aria-hidden={showStage}
-                >
-                    <HTML5Preview vm={vm} />
-                </div> : null}
+                    style={{display: this.state.activeView === 'html5' ? 'block' : 'none'}}
+                    aria-hidden={this.state.activeView !== 'html5'}
+                ><HTML5Preview vm={vm} /></div> : null}
+                {chartsPreviewEnabled ? <div
+                    className={styles.htmlPreviewWrapper}
+                    style={{display: this.state.activeView === 'charts' ? 'block' : 'none'}}
+                    aria-hidden={this.state.activeView !== 'charts'}
+                ><ChartPreview vm={vm} /></div> : null}
                 {loading ? <Loader isFullScreen={isFullScreen} /> : null}
             </Box>
         );
