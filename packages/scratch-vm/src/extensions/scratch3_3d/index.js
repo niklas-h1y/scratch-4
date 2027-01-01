@@ -66,15 +66,86 @@ class Scratch3Cubix3D {
                     H: {type: ArgumentType.NUMBER, defaultValue: 10},
                     V: {type: ArgumentType.NUMBER, defaultValue: 0}
                 }},
+                {opcode: 'placeSpriteAtObject', blockType: BlockType.COMMAND, text: 'place sprite [SPRITE] at 3D object [ID]', arguments: {
+                    SPRITE: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: 'Cubie'},
+                    ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
+                }},
+                {opcode: 'placeSpriteOnTop', blockType: BlockType.COMMAND, text: 'place sprite [SPRITE] on top of 3D object [ID]', arguments: {
+                    SPRITE: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: 'Cubie'},
+                    ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
+                }},
+                {opcode: 'setObjectFromSprite', blockType: BlockType.COMMAND, text: 'set 3D object [ID] position from sprite [SPRITE]', arguments: {
+                    ID: {type: ArgumentType.STRING, defaultValue: 'myObject'},
+                    SPRITE: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: 'Cubie'}
+                }},
+                {opcode: 'spriteTouchingObject', blockType: BlockType.BOOLEAN, text: 'sprite [SPRITE] touching 3D object [ID]?', arguments: {
+                    SPRITE: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: 'Cubie'},
+                    ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
+                }},
                 {opcode: 'objectExists', blockType: BlockType.BOOLEAN, text: '3D object [ID] exists?', arguments: {
                     ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
                 }},
                 {opcode: 'objectCount', blockType: BlockType.REPORTER, text: 'number of 3D objects'}
             ],
             menus: {
-                objectTypes: {acceptReporters: true, items: ['cube', 'sphere']}
+                objectTypes: {acceptReporters: true, items: ['cube', 'sphere']},
+                spriteMenu: {acceptReporters: true, items: '_getSpriteMenu'}
             }
         };
+    }
+
+    _projectPosition (x, y, z) {
+        // Isometric ground-plane projection: X and Z share the floor plane;
+        // positive world Y maps directly upward in Scratch coordinates.
+        return {
+            x: x - z,
+            y: y - (x + z) * 0.5
+        };
+    }
+
+    _getSpriteMenu () {
+        return this.runtime.targets
+            .filter(target => !target.isStage && !target.isClone)
+            .map(target => ({text: target.sprite.name, value: target.sprite.name}));
+    }
+
+    placeSpriteAtObject (args) {
+        const object = this.objects[Cast.toString(args.ID)];
+        const sprite = this.runtime.getSpriteTargetByName(Cast.toString(args.SPRITE));
+        if (!object || !sprite || typeof sprite.setXY !== 'function') return;
+        const position = this._projectPosition(object.x, object.y, object.z);
+        sprite.setXY(position.x, position.y);
+    }
+
+    placeSpriteOnTop (args) {
+        const object = this.objects[Cast.toString(args.ID)];
+        const sprite = this.runtime.getSpriteTargetByName(Cast.toString(args.SPRITE));
+        if (!object || !sprite || typeof sprite.setXY !== 'function') return;
+        const position = this._projectPosition(object.x, object.y + object.size / 2, object.z);
+        sprite.setXY(position.x, position.y);
+    }
+
+    setObjectFromSprite (args) {
+        const object = this.objects[Cast.toString(args.ID)];
+        const sprite = this.runtime.getSpriteTargetByName(Cast.toString(args.SPRITE));
+        if (!object || !sprite) return;
+        object.x = sprite.x + object.z;
+        object.y = sprite.y + (object.x + object.z) * 0.5;
+        this._publish();
+    }
+
+    spriteTouchingObject (args) {
+        const object = this.objects[Cast.toString(args.ID)];
+        const sprite = this.runtime.getSpriteTargetByName(Cast.toString(args.SPRITE));
+        if (!object || !sprite) return false;
+        const position = this._projectPosition(object.x, object.y, object.z);
+        const radius = Math.max(5, object.size * 0.55);
+        const spriteWidth = sprite.size || 100;
+        const spriteHeight = sprite.size || 100;
+        const halfWidth = Math.max(radius, spriteWidth * 0.25);
+        const halfHeight = Math.max(radius, spriteHeight * 0.25);
+        return Math.abs(sprite.x - position.x) <= radius + halfWidth &&
+            Math.abs(sprite.y - position.y) <= radius + halfHeight;
     }
 
     createObject (args) {
