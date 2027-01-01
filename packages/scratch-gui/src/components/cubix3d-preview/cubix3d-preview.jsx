@@ -27,10 +27,15 @@ class Cubix3DPreview extends React.Component {
         this.drag = null;
         this.handleUpdate = this.handleUpdate.bind(this);
         this.draw = this.draw.bind(this);
+        this.resizeObserver = null;
     }
 
     componentDidMount () {
         this.props.vm.runtime.on('CUBIX_3D_UPDATE', this.handleUpdate);
+        if (typeof ResizeObserver !== 'undefined' && this.canvas && this.canvas.parentElement) {
+            this.resizeObserver = new ResizeObserver(this.draw);
+            this.resizeObserver.observe(this.canvas.parentElement);
+        }
         this.draw();
     }
 
@@ -40,6 +45,7 @@ class Cubix3DPreview extends React.Component {
 
     componentWillUnmount () {
         this.props.vm.runtime.removeListener('CUBIX_3D_UPDATE', this.handleUpdate);
+        if (this.resizeObserver) this.resizeObserver.disconnect();
     }
 
     handleUpdate (scene) {
@@ -72,14 +78,9 @@ class Cubix3DPreview extends React.Component {
         const ctx = canvas.getContext('2d');
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
         ctx.clearRect(0, 0, width, height);
-        const gradient = ctx.createLinearGradient(0, 0, 0, height);
-        gradient.addColorStop(0, '#f5faff');
-        gradient.addColorStop(1, '#e5f0ff');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, width, height);
         const camera = this.state.scene.camera || {yaw: -0.55, pitch: 0.35, zoom: 1};
         const origin = this.project([0, 0, 0], width, height, camera);
-        ctx.strokeStyle = '#c1d4eb';
+        ctx.strokeStyle = 'rgba(80, 130, 190, 0.18)';
         ctx.lineWidth = 1;
         for (let i = -5; i <= 5; i++) {
             const a = this.project([i * 40, 0, -200], width, height, camera);
@@ -89,7 +90,7 @@ class Cubix3DPreview extends React.Component {
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
         }
-        ctx.fillStyle = '#52769f';
+        ctx.fillStyle = 'rgba(40, 90, 150, 0.55)';
         ctx.font = '12px Arial';
         ctx.fillText('X', origin.x + 82, origin.y + 4);
         ctx.fillText('Z', origin.x + 4, origin.y + 82);
@@ -135,8 +136,6 @@ class Cubix3DPreview extends React.Component {
             }
         });
         if (!Object.keys(this.state.scene.objects || {}).length) {
-            ctx.fillStyle = '#55708f'; ctx.font = '14px Arial'; ctx.textAlign = 'center';
-            ctx.fillText('Create a cube or sphere with Cubix 3D blocks', width / 2, height - 24);
         }
     }
 
@@ -170,10 +169,7 @@ class Cubix3DPreview extends React.Component {
     }
 
     render () {
-        const objects = Object.keys(this.state.scene.objects || {}).length;
-        return <div className={styles.root}>
-            <header className={styles.header}><div><h2>Cubix 3D</h2><p>Drag to orbit · Scroll to zoom · Build with blocks</p></div><span>{objects} objects</span></header>
-            <canvas
+        return <canvas
                 ref={node => { this.canvas = node; }}
                 className={styles.canvas}
                 onPointerDown={event => this.handlePointerDown(event)}
@@ -181,8 +177,7 @@ class Cubix3DPreview extends React.Component {
                 onPointerUp={() => this.handlePointerUp()}
                 onPointerCancel={() => this.handlePointerUp()}
                 onWheel={event => this.handleWheel(event)}
-            />
-        </div>;
+            />;
     }
 }
 
