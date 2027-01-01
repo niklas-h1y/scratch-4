@@ -26,6 +26,9 @@ class Scratch3MotionBlocks {
             motion_pointtowards: this.pointTowards,
             motion_glidesecstoxy: this.glide,
             motion_glideto: this.glideTo,
+            motion_smoothmove: this.smoothMove,
+            motion_follow: this.followSprite,
+            motion_screenshake: this.screenShake,
             motion_ifonedgebounce: this.ifOnEdgeBounce,
             motion_setrotationstyle: this.setRotationStyle,
             motion_changexby: this.changeX,
@@ -180,6 +183,81 @@ class Scratch3MotionBlocks {
         const targetXY = this.getTargetXY(args.TO, util);
         if (targetXY) {
             this.glide({SECS: args.SECS, X: targetXY[0], Y: targetXY[1]}, util);
+        }
+    }
+
+    smoothMove (args, util) {
+        const duration = Math.max(0, Cast.toNumber(args.SECS)) * 1000;
+        if (!util.stackFrame.smoothMoveTimer) {
+            util.stackFrame.smoothMoveTimer = new Timer();
+            util.stackFrame.smoothMoveTimer.start();
+            util.stackFrame.smoothMoveStartX = util.target.x;
+            util.stackFrame.smoothMoveStartY = util.target.y;
+            util.stackFrame.smoothMoveEndX = Cast.toNumber(args.X);
+            util.stackFrame.smoothMoveEndY = Cast.toNumber(args.Y);
+            if (duration <= 0) {
+                util.target.setXY(util.stackFrame.smoothMoveEndX, util.stackFrame.smoothMoveEndY);
+                return;
+            }
+        }
+        const elapsed = util.stackFrame.smoothMoveTimer.timeElapsed();
+        const t = Math.min(1, elapsed / duration);
+        const eased = t * t * (3 - (2 * t));
+        util.target.setXY(
+            util.stackFrame.smoothMoveStartX + ((util.stackFrame.smoothMoveEndX - util.stackFrame.smoothMoveStartX) * eased),
+            util.stackFrame.smoothMoveStartY + ((util.stackFrame.smoothMoveEndY - util.stackFrame.smoothMoveStartY) * eased)
+        );
+        if (t < 1) util.yield();
+    }
+
+    followSprite (args, util) {
+        const name = Cast.toString(args.TARGET);
+        const target = this.runtime.getSpriteTargetByName(name);
+        if (!target || target === util.target) return;
+        const dx = target.x - util.target.x;
+        const dy = target.y - util.target.y;
+        const distance = Math.sqrt((dx * dx) + (dy * dy));
+        const speed = Math.max(0, Cast.toNumber(args.SPEED));
+        if (distance > 0 && speed > 0) {
+            const step = Math.min(speed, distance);
+            util.target.setXY(
+                util.target.x + ((dx / distance) * step),
+                util.target.y + ((dy / distance) * step)
+            );
+        }
+    }
+
+    screenShake (args, util) {
+        const duration = Math.max(0, Cast.toNumber(args.SECS)) * 1000;
+        const intensity = Math.max(0, Cast.toNumber(args.INTENSITY));
+        if (!util.stackFrame.screenShakeTimer) {
+            util.stackFrame.screenShakeTimer = new Timer();
+            util.stackFrame.screenShakeTimer.start();
+            util.stackFrame.screenShakeLastX = 0;
+            util.stackFrame.screenShakeLastY = 0;
+            if (duration <= 0 || intensity <= 0) return;
+        }
+        const elapsed = util.stackFrame.screenShakeTimer.timeElapsed();
+        const fade = Math.max(0, 1 - (elapsed / duration));
+        const offsetX = (Math.random() * 2 - 1) * intensity * fade;
+        const offsetY = (Math.random() * 2 - 1) * intensity * fade;
+        const deltaX = offsetX - util.stackFrame.screenShakeLastX;
+        const deltaY = offsetY - util.stackFrame.screenShakeLastY;
+        for (const target of this.runtime.targets) {
+            if (target.isStage || target.isDisposed) continue;
+            target.setXY(target.x + deltaX, target.y + deltaY);
+        }
+        util.stackFrame.screenShakeLastX = offsetX;
+        util.stackFrame.screenShakeLastY = offsetY;
+        if (elapsed < duration) {
+            util.yield();
+        } else {
+            for (const target of this.runtime.targets) {
+                if (target.isStage || target.isDisposed) continue;
+                target.setXY(target.x - util.stackFrame.screenShakeLastX, target.y - util.stackFrame.screenShakeLastY);
+            }
+            util.stackFrame.screenShakeLastX = 0;
+            util.stackFrame.screenShakeLastY = 0;
         }
     }
 
