@@ -6,7 +6,7 @@ class Scratch3Presentation {
     constructor (runtime) { this.runtime = runtime; this.slides = []; this.current = 0; }
     publish () { this.runtime.emit('CUBIX_PRESENTATION_UPDATE', {slides: this.slides, current: this.current}); }
     getInfo () {
-        return {id: 'presentation', name: 'Presentation Tools', color1: '#D47732', color2: '#B65C20', color3: '#874216',
+        return {id: 'cubixpresentation', name: 'Presentation Tools', color1: '#D47732', color2: '#B65C20', color3: '#874216',
             blocks: [
                 {opcode: 'newPresentation', blockType: BlockType.COMMAND, text: 'new presentation'},
                 {opcode: 'addSlide', blockType: BlockType.COMMAND, text: 'add slide title [TITLE] text [TEXT]', arguments: {TITLE: {type: ArgumentType.STRING, defaultValue: 'New slide'}, TEXT: {type: ArgumentType.STRING, defaultValue: 'Slide content'}}},
