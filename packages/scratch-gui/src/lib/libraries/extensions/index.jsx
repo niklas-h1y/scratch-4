@@ -54,8 +54,17 @@ import physicsIconURL from './physics/physics.svg';
 import storageIconURL from './storage/storage.svg';
 import advancedInputIconURL from './advanced-input/advanced-input.svg';
 import chartsIconURL from './charts/charts.svg';
+import mathToolsIconURL from './math-tools/math-tools.svg';
 
 export default [
+    {
+        name: 'Math Tools',
+        extensionId: 'mathtools',
+        iconURL: mathToolsIconURL,
+        insetIconURL: mathToolsIconURL,
+        description: 'Advanced calculations, statistics, number theory, and angle conversions.',
+        featured: true
+    },
     {
         name: 'Charts',
         extensionId: 'charts',
