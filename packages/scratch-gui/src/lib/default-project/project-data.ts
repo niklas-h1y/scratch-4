@@ -69,6 +69,24 @@ const projectData = (translateFunction?: TranslatorFunction): object => {
                         dataFormat: 'svg',
                         rotationCenterX: 100,
                         rotationCenterY: 100
+                    },
+                    {
+                        assetId: '095e59167b9c2a86bd4c47f520c82186',
+                        name: 'Step',
+                        bitmapResolution: 1,
+                        md5ext: '095e59167b9c2a86bd4c47f520c82186.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 100,
+                        rotationCenterY: 100
+                    },
+                    {
+                        assetId: '9b0ab9c5f74ddd95a71ff4103f0c5801',
+                        name: 'Celebrate',
+                        bitmapResolution: 1,
+                        md5ext: '9b0ab9c5f74ddd95a71ff4103f0c5801.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 100,
+                        rotationCenterY: 100
                     }
                 ],
                 sounds: [
