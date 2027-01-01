@@ -16,6 +16,7 @@ const builtinExtensions = {
     pen: () => require('../extensions/scratch3_pen'),
     html5: () => require('../extensions/scratch3_html5'),
     physics: () => require('../extensions/scratch3_physics'),
+    storage: () => require('../extensions/scratch3_storage'),
     wedo2: () => require('../extensions/scratch3_wedo2'),
     music: () => require('../extensions/scratch3_music'),
     microbit: () => require('../extensions/scratch3_microbit'),
