@@ -19,7 +19,7 @@ const buildPreviewDocument = (html, css, title) => {
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHTML(title)}</title>
+<title>HTML5 Preview</title>
 <style>${safeCSS}</style>
 </head>
 <body>
@@ -150,7 +150,7 @@ class HTML5Preview extends React.Component {
                     title="Cubix HTML5 preview"
                     sandbox="allow-scripts"
                     referrerPolicy="no-referrer"
-                    srcDoc={buildPreviewDocument(this.state.html, this.state.css, this.state.title)}
+                    srcDoc={buildPreviewDocument(this.state.html, this.state.css)}
                     onLoad={this.handleFrameLoad}
                 />
             </div>
