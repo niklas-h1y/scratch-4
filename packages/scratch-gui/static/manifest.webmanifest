@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Cubix Editor",
+  "short_name": "Cubix",
+  "description": "Create, code and play with Cubix.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "cubix-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
