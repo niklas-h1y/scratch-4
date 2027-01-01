@@ -10,6 +10,8 @@ import Stage from '../../containers/stage.jsx';
 import Loader from '../loader/loader.jsx';
 import HTML5Preview from '../html5-preview/html5-preview.jsx';
 import ChartPreview from '../chart-preview/chart-preview.jsx';
+import DataPreview from '../data-preview/data-preview.jsx';
+import PresentationPreview from '../presentation-preview/presentation-preview.jsx';
 
 import styles from './stage-wrapper.css';
 
@@ -19,7 +21,9 @@ class StageWrapperComponent extends React.Component {
         this.state = {
             activeView: 'stage',
             html5Loaded: props.vm.extensionManager.isExtensionLoaded('html5'),
-            chartsLoaded: props.vm.extensionManager.isExtensionLoaded('charts')
+            chartsLoaded: props.vm.extensionManager.isExtensionLoaded('charts'),
+            dataLoaded: props.vm.extensionManager.isExtensionLoaded('data'),
+            presentationLoaded: props.vm.extensionManager.isExtensionLoaded('presentation')
         };
         this.handleExtensionAdded = this.handleExtensionAdded.bind(this);
     }
@@ -35,6 +39,8 @@ class StageWrapperComponent extends React.Component {
     handleExtensionAdded (categoryInfo) {
         if (categoryInfo.id === 'html5') this.setState({html5Loaded: true});
         if (categoryInfo.id === 'charts') this.setState({chartsLoaded: true});
+        if (categoryInfo.id === 'data') this.setState({dataLoaded: true});
+        if (categoryInfo.id === 'presentation') this.setState({presentationLoaded: true});
     }
 
     render () {
@@ -59,7 +65,10 @@ class StageWrapperComponent extends React.Component {
         } = this.props;
         const htmlPreviewEnabled = showHTML5Preview && this.state.html5Loaded && !isFullScreen;
         const chartsPreviewEnabled = this.state.chartsLoaded && !isFullScreen;
-        const showStage = (!htmlPreviewEnabled && !chartsPreviewEnabled) || this.state.activeView === 'stage';
+        const dataPreviewEnabled = this.state.dataLoaded && !isFullScreen;
+        const presentationPreviewEnabled = this.state.presentationLoaded && !isFullScreen;
+        const anyPreviewEnabled = htmlPreviewEnabled || chartsPreviewEnabled || dataPreviewEnabled || presentationPreviewEnabled;
+        const showStage = !anyPreviewEnabled || this.state.activeView === 'stage';
         return (
             <Box
                 className={classNames(
@@ -85,7 +94,7 @@ class StageWrapperComponent extends React.Component {
                         vm={vm}
                     />
                 </Box>
-                {(htmlPreviewEnabled || chartsPreviewEnabled) ? <div className={styles.previewTabs} role="tablist" aria-label="Preview">
+                {anyPreviewEnabled ? <div className={styles.previewTabs} role="tablist" aria-label="Preview">
                     <button
                         type="button"
                         role="tab"
@@ -102,6 +111,8 @@ class StageWrapperComponent extends React.Component {
                         className={classNames(styles.previewTab, {[styles.activePreviewTab]: this.state.activeView === 'html5'})}
                         onClick={() => this.setState({activeView: 'html5'})}
                     >HTML Preview</button> : null}
+                    {dataPreviewEnabled ? <button type="button" role="tab" aria-selected={this.state.activeView === 'data'} className={classNames(styles.previewTab, {[styles.activePreviewTab]: this.state.activeView === 'data'})} onClick={() => this.setState({activeView: 'data'})}>Spreadsheet</button> : null}
+                    {presentationPreviewEnabled ? <button type="button" role="tab" aria-selected={this.state.activeView === 'presentation'} className={classNames(styles.previewTab, {[styles.activePreviewTab]: this.state.activeView === 'presentation'})} onClick={() => this.setState({activeView: 'presentation'})}>Presentation</button> : null}
                     {chartsPreviewEnabled ? <button
                         type="button"
                         role="tab"
@@ -122,6 +133,8 @@ class StageWrapperComponent extends React.Component {
                     style={{display: this.state.activeView === 'html5' ? 'block' : 'none'}}
                     aria-hidden={this.state.activeView !== 'html5'}
                 ><HTML5Preview vm={vm} /></div> : null}
+                {dataPreviewEnabled ? <div className={styles.htmlPreviewWrapper} style={{display: this.state.activeView === 'data' ? 'block' : 'none'}} aria-hidden={this.state.activeView !== 'data'}><DataPreview vm={vm} /></div> : null}
+                {presentationPreviewEnabled ? <div className={styles.htmlPreviewWrapper} style={{display: this.state.activeView === 'presentation' ? 'block' : 'none'}} aria-hidden={this.state.activeView !== 'presentation'}><PresentationPreview vm={vm} /></div> : null}
                 {chartsPreviewEnabled ? <div
                     className={styles.htmlPreviewWrapper}
                     style={{display: this.state.activeView === 'charts' ? 'block' : 'none'}}
