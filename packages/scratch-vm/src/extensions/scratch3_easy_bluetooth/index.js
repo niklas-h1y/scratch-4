@@ -14,10 +14,10 @@ class Scratch3EasyBluetooth {
         this.service = null;
         this.rxCharacteristic = null;
         this.txCharacteristic = null;
-        this.receivedText = '';
-        this.receivedNumber = 0;
-        this.receivedRaw = '';
-        this.hasNewData = false;
+        this._receivedText = '';
+        this._receivedNumber = 0;
+        this._receivedRaw = '';
+        this._hasNewData = false;
         this.error = '';
         this._handleNotification = this._handleNotification.bind(this);
         this._handleDisconnect = this._handleDisconnect.bind(this);
@@ -93,11 +93,10 @@ class Scratch3EasyBluetooth {
                     this.txCharacteristic = null;
                 }
             }
-            this.receivedText = '';
-            this.receivedRaw = '';
-            this.receivedNumber = 0;
-            this.hasNewData = false;
-            this.runtime.startHats('easybluetooth_whenReceived');
+            this._receivedText = '';
+            this._receivedRaw = '';
+            this._receivedNumber = 0;
+            this._hasNewData = false;
         } catch (e) {
             this.error = e && e.message ? e.message : String(e);
             this._clearConnection();
@@ -107,15 +106,15 @@ class Scratch3EasyBluetooth {
     _handleNotification (event) {
         const value = event.target.value;
         const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
-        this.receivedRaw = Array.from(bytes).join(',');
+        this._receivedRaw = Array.from(bytes).join(',');
         try {
-            this.receivedText = new TextDecoder('utf-8').decode(bytes);
+            this._receivedText = new TextDecoder('utf-8').decode(bytes);
         } catch (e) {
-            this.receivedText = String.fromCharCode.apply(null, bytes);
+            this._receivedText = String.fromCharCode.apply(null, bytes);
         }
-        const parsed = Number(this.receivedText.trim());
-        this.receivedNumber = this.receivedText.trim() !== '' && Number.isFinite(parsed) ? parsed : 0;
-        this.hasNewData = true;
+        const parsed = Number(this._receivedText.trim());
+        this._receivedNumber = this._receivedText.trim() !== '' && Number.isFinite(parsed) ? parsed : 0;
+        this._hasNewData = true;
         this.runtime.startHats('easybluetooth_whenReceived');
     }
 
@@ -149,27 +148,27 @@ class Scratch3EasyBluetooth {
     }
 
     receivedText () {
-        return this.receivedText;
+        return this._receivedText;
     }
 
     receivedNumber () {
-        return this.receivedNumber;
+        return this._receivedNumber;
     }
 
     receivedData () {
-        return this.receivedRaw;
+        return this._receivedRaw;
     }
 
     containsText (args) {
-        return this.receivedText.includes(Cast.toString(args.TEXT));
+        return this._receivedText.includes(Cast.toString(args.TEXT));
     }
 
     hasNewData () {
-        return this.hasNewData;
+        return this._hasNewData;
     }
 
     clearNewData () {
-        this.hasNewData = false;
+        this._hasNewData = false;
     }
 
     async sendText (args) {
