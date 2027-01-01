@@ -27,7 +27,6 @@ class Cubix3DPreview extends React.Component {
             loaded: props.vm.extensionManager.isExtensionLoaded('cubix3d')
         };
         this.canvas = null;
-        this.drag = null;
         this.handleUpdate = this.handleUpdate.bind(this);
         this.draw = this.draw.bind(this);
         this.resizeObserver = null;
@@ -182,11 +181,6 @@ class Cubix3DPreview extends React.Component {
         return <canvas
                 ref={node => { this.canvas = node; }}
                 className={styles.canvas}
-                onPointerDown={event => this.handlePointerDown(event)}
-                onPointerMove={event => this.handlePointerMove(event)}
-                onPointerUp={() => this.handlePointerUp()}
-                onPointerCancel={() => this.handlePointerUp()}
-                onWheel={event => this.handleWheel(event)}
             />;
     }
 }
