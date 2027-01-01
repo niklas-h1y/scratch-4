@@ -63,7 +63,7 @@ const labelMap = defineMessages({
     }
 });
 
-const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, totalSteps, step, expanded}) => {
+const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, onSkip, totalSteps, step, expanded}) => {
     const intl = useIntl();
     const headerClassName = expanded ? styles.headerButtons :
         classNames(styles.headerButtons, styles.headerButtonsHidden);
@@ -95,7 +95,7 @@ const CardHeader = ({onCloseCards, onShrinkExpandCards, onShowAll, totalSteps, s
                     ))}
             </div>
         ) : null}
-        <div className={styles.headerButtonsRight}>
+        <div className={styles.headerButtonsRight}>\n            {onSkip ? (\n                <button className={styles.skipButton} onClick={onSkip}>Skip lesson</button>\n            ) : null}
             <button
                 className={styles.shrinkExpandButton}
                 onClick={onShrinkExpandCards}
@@ -219,11 +219,11 @@ VideoStep.propTypes = {
     video: PropTypes.string.isRequired
 };
 
-const ImageStep = ({title, image}) => (<Fragment>
+const ImageStep = ({title, image, description}) => (<Fragment>
     <div className={styles.stepTitle}>
         {title}
     </div>
-    <div className={styles.stepImageContainer}>
+    {description ? <div className={styles.stepDescription}>{description}</div> : null}\n    <div className={styles.stepImageContainer}>
         <img
             className={styles.stepImage}
             draggable={false}
