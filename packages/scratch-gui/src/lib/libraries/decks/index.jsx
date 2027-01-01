@@ -14,11 +14,7 @@ export const CATEGORIES = {
 };
 
 const step = (id, title, description) => ({
-    title: <FormattedMessage
-        id={`gui.cubixTutorials.${id}.title`}
-        defaultMessage={title}
-        description="Cubix tutorial step title"
-    />,
+    title,
     description
 });
 
