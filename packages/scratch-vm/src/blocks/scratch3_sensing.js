@@ -54,6 +54,10 @@ class Scratch3SensingBlocks {
     getPrimitives () {
         return {
             sensing_touchingobject: this.touchingObject,
+            sensing_visible: this.isVisible,
+            sensing_mousehovering: this.isMouseHovering,
+            sensing_scriptspaused: this.areScriptsPaused,
+            sensing_collisionwithin: this.collisionWithin,
             sensing_touchingcolor: this.touchingColor,
             sensing_coloristouchingcolor: this.colorTouchingColor,
             sensing_distanceto: this.distanceTo,
@@ -174,6 +178,30 @@ class Scratch3SensingBlocks {
 
     touchingObject (args, util) {
         return util.target.isTouchingObject(args.TOUCHINGOBJECTMENU);
+    }
+
+    isVisible (args, util) {
+        return Boolean(util.target.visible);
+    }
+
+    isMouseHovering (args, util) {
+        return !util.target.isStage && Boolean(util.target.isTouchingObject('_mouse_'));
+    }
+
+    areScriptsPaused () {
+        return this.runtime.threads.some(thread => thread.isPaused);
+    }
+
+    collisionWithin (args, util) {
+        if (util.target.isStage) return false;
+        const other = this.runtime.getSpriteTargetByName(Cast.toString(args.TARGET));
+        if (!other || other === util.target || other.isStage || !other.visible || !util.target.visible) return false;
+        const a = util.target.getBounds();
+        const b = other.getBounds();
+        if (!a || !b) return false;
+        const gapX = Math.max(0, a.left - b.right, b.left - a.right);
+        const gapY = Math.max(0, a.bottom - b.top, b.bottom - a.top);
+        return Math.sqrt((gapX * gapX) + (gapY * gapY)) <= Math.max(0, Cast.toNumber(args.TOLERANCE));
     }
 
     touchingColor (args, util) {
