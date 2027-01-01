@@ -290,7 +290,7 @@ class Scratch3LooksBlocks {
             looks_thinkforsecs: this.thinkforsecs,
             looks_show: this.show,
             looks_hide: this.hide,
-            looks_hideallsprites: () => {}, // legacy no-op block
+            looks_hideallsprites: this.hideAllSprites,
             looks_switchcostumeto: this.switchCostume,
             looks_switchbackdropto: this.switchBackdrop,
             looks_switchbackdroptoandwait: this.switchBackdropAndWait,
@@ -376,6 +376,15 @@ class Scratch3LooksBlocks {
     hide (args, util) {
         util.target.setVisible(false);
         this._renderBubble(util.target);
+    }
+
+    hideAllSprites () {
+        this.runtime.targets.forEach(target => {
+            if (!target.isStage) {
+                target.setVisible(false);
+                this._renderBubble(target);
+            }
+        });
     }
 
     /**
