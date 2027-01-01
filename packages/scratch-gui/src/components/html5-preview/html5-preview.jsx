@@ -24,6 +24,8 @@ ${html}
     document.addEventListener('click', function (event) {
         var anchor = event.target.closest && event.target.closest('a');
         if (anchor) event.preventDefault();
+        var button = event.target.closest && event.target.closest('button');
+        if (button) parent.postMessage({channel: 'cubix-html5', type: 'button-clicked'}, '*');
     });
     document.addEventListener('submit', function (event) {
         event.preventDefault();
@@ -61,9 +63,11 @@ class HTML5Preview extends React.Component {
         this.handleRunJavaScript = this.handleRunJavaScript.bind(this);
         this.handleSetTitle = this.handleSetTitle.bind(this);
         this.handleClear = this.handleClear.bind(this);
+        this.handleWindowMessage = this.handleWindowMessage.bind(this);
     }
 
     componentDidMount () {
+        window.addEventListener('message', this.handleWindowMessage);
         const runtime = this.props.vm.runtime;
         runtime.on('HTML5_SET_HTML', this.handleSetHTML);
         runtime.on('HTML5_SET_CSS', this.handleSetCSS);
@@ -74,6 +78,7 @@ class HTML5Preview extends React.Component {
     }
 
     componentWillUnmount () {
+        window.removeEventListener('message', this.handleWindowMessage);
         const runtime = this.props.vm.runtime;
         runtime.removeListener('HTML5_SET_HTML', this.handleSetHTML);
         runtime.removeListener('HTML5_SET_CSS', this.handleSetCSS);
@@ -81,6 +86,12 @@ class HTML5Preview extends React.Component {
         runtime.removeListener('HTML5_RUN_JAVASCRIPT', this.handleRunJavaScript);
         runtime.removeListener('HTML5_SET_TITLE', this.handleSetTitle);
         runtime.removeListener('HTML5_CLEAR_PREVIEW', this.handleClear);
+    }
+
+    handleWindowMessage (event) {
+        if (!this.iframe || event.source !== this.iframe.contentWindow || !event.data ||
+            event.data.channel !== 'cubix-html5' || event.data.type !== 'button-clicked') return;
+        this.props.vm.runtime.emit('HTML5_BUTTON_CLICKED');
     }
 
     setIframe (element) {
