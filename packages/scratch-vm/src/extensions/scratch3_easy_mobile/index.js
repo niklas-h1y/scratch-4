@@ -113,7 +113,7 @@ class Scratch3EasyMobile {
     }
 
     hideControls () {
-        Object.keys(this.states).forEach(id => this._setKey(id, false));
+        Object.keys(this.states).forEach(id => this._release(id));
         this.visible = false;
         this._publish();
     }
