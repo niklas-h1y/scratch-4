@@ -21,6 +21,7 @@ const builtinExtensions = {
     charts: () => require('../extensions/scratch3_charts'),
     cubixdata: () => require('../extensions/scratch3_data'),
     cubixpresentation: () => require('../extensions/scratch3_presentation'),
+    cubix3d: () => require('../extensions/scratch3_3d'),
     mathtools: () => require('../extensions/scratch3_math_tools'),
     wedo2: () => require('../extensions/scratch3_wedo2'),
     music: () => require('../extensions/scratch3_music'),
