@@ -11,7 +11,7 @@ const buildPreviewDocument = (html, css) => {
 <html>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; navigate-to 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML5 Preview</title>
 <style>${safeCSS}</style>
@@ -20,6 +20,7 @@ const buildPreviewDocument = (html, css) => {
 ${html}
 <script>
 (function () {
+    window.open = function () { return null; };
     document.addEventListener('click', function (event) {
         var anchor = event.target.closest && event.target.closest('a');
         if (anchor) event.preventDefault();
@@ -136,7 +137,7 @@ class HTML5Preview extends React.Component {
             <div className={styles.preview}>
                 <div className={styles.toolbar}>
                     <strong>{this.state.title || 'HTML5 Preview'}</strong>
-                    <span className={styles.security}>JavaScript enabled · Network blocked</span>
+                    <span className={styles.security}>JavaScript enabled · Network access restricted</span>
                 </div>
                 <iframe
                     ref={this.setIframe}
