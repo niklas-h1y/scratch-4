@@ -139,6 +139,19 @@ const motion = function (isInitialSetup, isStage, targetId, colors) {
         ${blockSeparator}
         <block type="motion_setrotationstyle"/>
         ${blockSeparator}
+        <block type="motion_scroll_right">
+            <value name="DISTANCE">
+                <shadow type="math_number"><field name="NUM">10</field></shadow>
+            </value>
+        </block>
+        <block type="motion_scroll_up">
+            <value name="DISTANCE">
+                <shadow type="math_number"><field name="NUM">10</field></shadow>
+            </value>
+        </block>
+        <block type="motion_xscroll"/>
+        <block type="motion_yscroll"/>
+        ${blockSeparator}
         <block id="${targetId}_xposition" type="motion_xposition"/>
         <block id="${targetId}_yposition" type="motion_yposition"/>
         <block id="${targetId}_direction" type="motion_direction"/>`}
@@ -556,11 +569,6 @@ const sensing = function (isInitialSetup, isStage, targetId, colors) {
         ${blockSeparator}
         <block type="sensing_keypressed">
             <value name="KEY_OPTION">
-                <shadow type="sensing_keyoptions"/>
-            </value>
-        </block>
-        <block type="sensing_keypressed">
-            <value name="KEY_OPTION">
                 <shadow type="text"><field name="TEXT">enter</field></shadow>
             </value>
         </block>
@@ -569,7 +577,7 @@ const sensing = function (isInitialSetup, isStage, targetId, colors) {
         <block type="sensing_mousey"/>
         ${isStage ? '' : `
             ${blockSeparator}
-            '<block type="sensing_setdragmode" id="sensing_setdragmode"></block>'+
+            <block type="sensing_setdragmode" id="sensing_setdragmode"/>
             ${blockSeparator}
         `}
         ${blockSeparator}
@@ -589,6 +597,7 @@ const sensing = function (isInitialSetup, isStage, targetId, colors) {
         ${blockSeparator}
         <block id="online" type="sensing_online" />
         <block type="sensing_username"/>
+        <block type="sensing_userid"/>
         ${categorySeparator}
     </category>
     `;
