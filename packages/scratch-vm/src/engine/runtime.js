@@ -1396,8 +1396,17 @@ class Runtime extends EventEmitter {
      * @property {string} xml - the XML text for this category, starting with `<category>` and ending with `</category>`
      */
     getBlocksXML (target) {
+        const escapeXMLAttribute = value => String(value).replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&apos;'
+        })[character]);
         return this._blockInfo.map(categoryInfo => {
             const {name, color1, color2} = categoryInfo;
+            const safeName = escapeXMLAttribute(name);
+            const safeId = escapeXMLAttribute(categoryInfo.id);
             // Filter out blocks that aren't supposed to be shown on this target, as determined by the block info's
             // `hideFromPalette` and `filter` properties.
             const paletteBlocks = categoryInfo.blocks.filter(block => {
@@ -1424,7 +1433,7 @@ class Runtime extends EventEmitter {
                 menuIconURI = categoryInfo.blockIconURI;
             }
             const menuIconXML = menuIconURI ?
-                `iconURI="${menuIconURI}"` : '';
+                `iconURI="${escapeXMLAttribute(menuIconURI)}"` : '';
 
             let statusButtonXML = '';
             if (categoryInfo.showStatusButton) {
@@ -1433,7 +1442,7 @@ class Runtime extends EventEmitter {
 
             return {
                 id: categoryInfo.id,
-                xml: `<category name="${name}" toolboxitemid="${categoryInfo.id}" ${statusButtonXML} ${colorXML} ${
+                xml: `<category name="${safeName}" toolboxitemid="${safeId}" ${statusButtonXML} ${colorXML} ${
                     menuIconXML}>${paletteBlocks.map(block => block.xml).join('')}</category>`
             };
         });
