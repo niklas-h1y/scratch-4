@@ -70,6 +70,13 @@ class Scratch3EasyMobile {
         };
     }
 
+    _toKeyboardKey (key) {
+        const normalized = Cast.toString(key).toLowerCase();
+        const special = {'space': ' ', 'left arrow': 'ArrowLeft', 'right arrow': 'ArrowRight',
+            'up arrow': 'ArrowUp', 'down arrow': 'ArrowDown', 'enter': 'Enter'};
+        return special[normalized] || Cast.toString(key);
+    }
+
     _publish () {
         this.runtime.emit('CUBIX_EASY_MOBILE_UPDATE', {controls: this.controls, visible: this.visible});
     }
@@ -129,8 +136,8 @@ class Scratch3EasyMobile {
             key = direction + ' arrow';
         }
         if (control.type === 'button' && control.mode === 'click') {
-            this.runtime.ioDevices.keyboard.postData({key, isDown: true});
-            this.runtime.ioDevices.keyboard.postData({key, isDown: false});
+            this.runtime.ioDevices.keyboard.postData({key: this._toKeyboardKey(key), isDown: true});
+            this.runtime.ioDevices.keyboard.postData({key: this._toKeyboardKey(key), isDown: false});
         } else if (key) {
             this.runtime.ioDevices.keyboard.postData({key, isDown: true});
         }
