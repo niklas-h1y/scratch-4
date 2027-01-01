@@ -35,9 +35,11 @@ class StageWrapperComponent extends React.Component {
             userOwnsProject,
             stageSize,
             showNewFeatureCallouts,
-            vm
+            vm,
+            showHTML5Preview
         } = this.props;
-        const showStage = this.state.activeView === 'stage';
+        const previewEnabled = showHTML5Preview && !isFullScreen;
+        const showStage = !previewEnabled || this.state.activeView === 'stage';
         return (
             <Box
                 className={classNames(
@@ -63,7 +65,7 @@ class StageWrapperComponent extends React.Component {
                         vm={vm}
                     />
                 </Box>
-                <div className={styles.previewTabs} role="tablist" aria-label="Preview">
+                {previewEnabled ? <div className={styles.previewTabs} role="tablist" aria-label="Preview">
                     <button
                         type="button"
                         role="tab"
@@ -82,7 +84,7 @@ class StageWrapperComponent extends React.Component {
                     >
                         HTML Preview
                     </button>
-                </div>
+                </div> : null}
                 <Box
                     className={styles.stageCanvasWrapper}
                     style={{display: showStage ? 'block' : 'none'}}
@@ -90,13 +92,13 @@ class StageWrapperComponent extends React.Component {
                 >
                     {isRendererSupported ? <Stage stageSize={stageSize} vm={vm} /> : null}
                 </Box>
-                <div
+                {previewEnabled ? <div
                     className={styles.htmlPreviewWrapper}
                     style={{display: showStage ? 'none' : 'block'}}
                     aria-hidden={showStage}
                 >
                     <HTML5Preview vm={vm} />
-                </div>
+                </div> : null}
                 {loading ? <Loader isFullScreen={isFullScreen} /> : null}
             </Box>
         );
@@ -109,6 +111,7 @@ StageWrapperComponent.propTypes = {
     isCreating: PropTypes.bool,
     isFullScreen: PropTypes.bool,
     isRendererSupported: PropTypes.bool.isRequired,
+    showHTML5Preview: PropTypes.bool,
     isRtl: PropTypes.bool.isRequired,
     loading: PropTypes.bool,
     manuallySaveThumbnails: PropTypes.bool,
