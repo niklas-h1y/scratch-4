@@ -7,6 +7,7 @@ class Scratch3Data {
         this.runtime = runtime;
         this.tables = {};
         this.runtime.on('CUBIX_DATA_EDIT_CELL', data => this.setCell({ID: data.id, ROW: data.row, COL: data.col, VALUE: data.value}));
+        this.runtime.on('CUBIX_DATA_EXPORT_REQUEST', data => this.exportCSV({ID: data.id}));
     }
     publish () {
         this.runtime.emit('CUBIX_DATA_UPDATE', JSON.parse(JSON.stringify(this.tables)));
