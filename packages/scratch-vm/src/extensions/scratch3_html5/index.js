@@ -12,6 +12,12 @@ const escapeHTML = value => Cast.toString(value)
 class Scratch3HTML5 {
     constructor (runtime) {
         this.runtime = runtime;
+        this._onButtonClicked = this._onButtonClicked.bind(this);
+        this.runtime.on('HTML5_BUTTON_CLICKED', this._onButtonClicked);
+    }
+
+    _onButtonClicked () {
+        this.runtime.startHats('html5_whenButtonClicked');
     }
 
     getInfo () {
@@ -68,6 +74,64 @@ class Scratch3HTML5 {
                     arguments: {
                         LABEL: {type: ArgumentType.STRING, defaultValue: 'Click me'},
                         ID: {type: ArgumentType.STRING, defaultValue: 'my-button'}
+                    }
+                },
+                {
+                    opcode: 'whenButtonClicked',
+                    blockType: BlockType.HAT,
+                    text: 'when an HTML button clicked'
+                },
+                {
+                    opcode: 'addContainer',
+                    blockType: BlockType.COMMAND,
+                    text: 'add container with ID [ID]',
+                    arguments: {
+                        ID: {type: ArgumentType.STRING, defaultValue: 'content'}
+                    }
+                },
+                {
+                    opcode: 'addText',
+                    blockType: BlockType.COMMAND,
+                    text: 'add inline text [TEXT]',
+                    arguments: {
+                        TEXT: {type: ArgumentType.STRING, defaultValue: 'Some text'}
+                    }
+                },
+                {
+                    opcode: 'addLineBreak',
+                    blockType: BlockType.COMMAND,
+                    text: 'add line break'
+                },
+                {
+                    opcode: 'addHorizontalRule',
+                    blockType: BlockType.COMMAND,
+                    text: 'add horizontal line'
+                },
+                {
+                    opcode: 'createList',
+                    blockType: BlockType.COMMAND,
+                    text: 'create list with ID [ID]',
+                    arguments: {
+                        ID: {type: ArgumentType.STRING, defaultValue: 'my-list'}
+                    }
+                },
+                {
+                    opcode: 'addListItem',
+                    blockType: BlockType.COMMAND,
+                    text: 'add item [TEXT] to list [ID]',
+                    arguments: {
+                        TEXT: {type: ArgumentType.STRING, defaultValue: 'List item'},
+                        ID: {type: ArgumentType.STRING, defaultValue: 'my-list'}
+                    }
+                },
+                {
+                    opcode: 'setElementStyle',
+                    blockType: BlockType.COMMAND,
+                    text: 'set style [PROPERTY] of element [ID] to [VALUE]',
+                    arguments: {
+                        PROPERTY: {type: ArgumentType.STRING, defaultValue: 'color'},
+                        ID: {type: ArgumentType.STRING, defaultValue: 'content'},
+                        VALUE: {type: ArgumentType.STRING, defaultValue: 'blue'}
                     }
                 },
                 {
@@ -157,6 +221,38 @@ class Scratch3HTML5 {
         const id = escapeHTML(args.ID);
         const label = escapeHTML(args.LABEL);
         this.runtime.emit('HTML5_APPEND_HTML', `<button type="button" id="${id}">${label}</button>`);
+    }
+
+    addContainer (args) {
+        this.runtime.emit('HTML5_APPEND_HTML', `<div id="${escapeHTML(args.ID)}"></div>`);
+    }
+
+    addText (args) {
+        this.runtime.emit('HTML5_APPEND_HTML', `<span>${escapeHTML(args.TEXT)}</span>`);
+    }
+
+    addLineBreak () {
+        this.runtime.emit('HTML5_APPEND_HTML', '<br>');
+    }
+
+    addHorizontalRule () {
+        this.runtime.emit('HTML5_APPEND_HTML', '<hr>');
+    }
+
+    createList (args) {
+        this.runtime.emit('HTML5_APPEND_HTML', `<ul id="${escapeHTML(args.ID)}"></ul>`);
+    }
+
+    addListItem (args) {
+        const script = `(function(){var e=document.getElementById(${JSON.stringify(Cast.toString(args.ID))});if(e&&e.tagName==='UL')e.insertAdjacentHTML('beforeend',` + JSON.stringify(`<li>${escapeHTML(args.TEXT)}</li>`) + `);})();`;
+        this.runCode(script);
+    }
+
+    setElementStyle (args) {
+        const property = Cast.toString(args.PROPERTY).replace(/[^a-zA-Z-]/g, '');
+        if (!property) return;
+        const script = `(function(){var e=document.getElementById(${JSON.stringify(Cast.toString(args.ID))});if(e)e.style.setProperty(${JSON.stringify(property)},${JSON.stringify(Cast.toString(args.VALUE))});})();`;
+        this.runCode(script);
     }
 
     addScript (args) {
