@@ -80,6 +80,21 @@ class Scratch3Physics {
                     }
                 },
                 {
+                    opcode: 'enable3DPhysics',
+                    blockType: BlockType.COMMAND,
+                    text: 'enable automatic 3D platform physics'
+                },
+                {
+                    opcode: 'disable3DPhysics',
+                    blockType: BlockType.COMMAND,
+                    text: 'disable automatic 3D platform physics'
+                },
+                {
+                    opcode: 'is3DGrounded',
+                    blockType: BlockType.BOOLEAN,
+                    text: 'on a 3D surface?'
+                },
+                {
                     opcode: 'stepPhysics',
                     blockType: BlockType.COMMAND,
                     text: 'step physics'
@@ -165,6 +180,10 @@ class Scratch3Physics {
         const target = util.target;
         if (!target || target.isStage || target.isDisposed) return;
         const state = this._state(target);
+        if (state.mode3D) {
+            this._step3DPhysics(target, state);
+            return;
+        }
 
         // One fixed simulation step per call; put this block in a forever loop.
         state.vy += state.gravity;
@@ -195,6 +214,58 @@ class Scratch3Physics {
         }
 
         target.setXY(nextX, nextY);
+    }
+
+    enable3DPhysics (args, util) {
+        const target = util.target;
+        const state = this._state(target);
+        if (!this.runtime.cubix3D) return;
+        state.mode3D = true;
+        state.worldX = target.x;
+        state.worldY = target.y;
+        state.worldZ = 0;
+        state.grounded3D = false;
+        state.vx = 0;
+        state.vy = 0;
+    }
+
+    disable3DPhysics (args, util) {
+        const state = this._state(util.target);
+        state.mode3D = false;
+        state.grounded3D = false;
+    }
+
+    is3DGrounded (args, util) {
+        return Boolean(this._state(util.target).grounded3D);
+    }
+
+    _step3DPhysics (target, state) {
+        const scene = this.runtime.cubix3D;
+        if (!scene) return;
+        const previousY = state.worldY;
+        state.vy += state.gravity;
+        state.vx *= state.friction;
+        state.vy *= state.friction;
+        state.worldX += state.vx;
+        state.worldY += state.vy;
+        state.grounded3D = false;
+        let landingY = null;
+        Object.keys(scene.objects).forEach(id => {
+            const platform = scene.objects[id];
+            if (platform.type !== 'cube') return;
+            const half = platform.size / 2;
+            const overlapsFootprint = Math.abs(state.worldX - platform.x) <= half && Math.abs(state.worldZ - platform.z) <= half;
+            const top = platform.y + half;
+            const crossedTop = state.vy <= 0 && previousY >= top && state.worldY <= top;
+            if (overlapsFootprint && crossedTop && (landingY === null || top > landingY)) landingY = top;
+        });
+        if (landingY !== null) {
+            state.worldY = landingY;
+            state.vy = 0;
+            state.grounded3D = true;
+        }
+        const projected = scene._projectPosition(state.worldX, state.worldY, state.worldZ);
+        target.setXY(projected.x, projected.y);
     }
 
     bounceOffSprite (args, util) {
