@@ -50,8 +50,17 @@ import faceSensingIconURL from './faceSensing/faceSensing.png';
 import faceSensingInsetIconURL from './faceSensing/faceSensing-small.svg';
 import html5IconURL from './html5/html5.png.svg';
 import html5InsetIconURL from './html5/html5-small.svg';
+import physicsIconURL from './physics/physics.svg';
 
 export default [
+    {
+        name: 'Physics',
+        extensionId: 'physics',
+        iconURL: physicsIconURL,
+        insetIconURL: physicsIconURL,
+        description: 'Add gravity, velocity, forces, friction, bouncing, and sprite collisions to your projects.',
+        featured: true
+    },
     {
         name: 'HTML5',
         extensionId: 'html5',
