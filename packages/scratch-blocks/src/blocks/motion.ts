@@ -464,3 +464,44 @@ Blockly.Blocks.motion_yscroll = {
     })
   },
 }
+
+
+Blockly.Blocks.motion_smoothmove = {
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.MOTION_SMOOTHMOVE,
+      args0: [
+        { type: 'input_value', name: 'SECS' },
+        { type: 'input_value', name: 'X' },
+        { type: 'input_value', name: 'Y' },
+      ],
+      extensions: ['colours_motion', 'shape_statement'],
+    })
+  },
+}
+
+Blockly.Blocks.motion_follow = {
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.MOTION_FOLLOW,
+      args0: [
+        { type: 'input_value', name: 'TARGET' },
+        { type: 'input_value', name: 'SPEED' },
+      ],
+      extensions: ['colours_motion', 'shape_statement'],
+    })
+  },
+}
+
+Blockly.Blocks.motion_screenshake = {
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.MOTION_SCREENSHAKE,
+      args0: [
+        { type: 'input_value', name: 'SECS' },
+        { type: 'input_value', name: 'INTENSITY' },
+      ],
+      extensions: ['colours_motion', 'shape_statement'],
+    })
+  },
+}
