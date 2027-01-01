@@ -8,6 +8,8 @@ import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg?';
 import costume1 from '!raw-loader!./bcf454acf82e4504149f7ffe07081dbc.svg?';
 import costume2 from '!raw-loader!./0fb9be3e8397c983338cb71dc84d0b25.svg?';
 import cubieIdle from '!raw-loader!./cubie-idle.svg?';
+import cubieStep from '!raw-loader!./cubie-step.svg?';
+import cubieCelebrate from '!raw-loader!./cubie-celebrate.svg?';
 
 
 declare function require (path: 'fastestsmallesttextencoderdecoder'): {TextEncoder: typeof TextEncoder};
@@ -60,6 +62,16 @@ const defaultProject = (translator?: TranslatorFunction) => {
         assetType: 'ImageVector',
         dataFormat: 'SVG',
         data: encoder.encode(cubieIdle)
+    }, {
+        id: '095e59167b9c2a86bd4c47f520c82186',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(cubieStep)
+    }, {
+        id: '9b0ab9c5f74ddd95a71ff4103f0c5801',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(cubieCelebrate)
     }];
 };
 
