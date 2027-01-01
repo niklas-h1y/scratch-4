@@ -488,7 +488,6 @@ Cards.propTypes = {
     onShowAll: PropTypes.func,
     onShrinkExpandCards: PropTypes.func.isRequired,
     onStartDrag: PropTypes.func,
-    showVideos: PropTypes.bool,
     step: PropTypes.number.isRequired,
     x: PropTypes.number,
     y: PropTypes.number
@@ -497,6 +496,5 @@ Cards.propTypes = {
 export {
     Cards as default,
     // Others exported for testability
-    ImageStep,
-    VideoStep
+    ImageStep
 };
