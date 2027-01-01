@@ -4,11 +4,6 @@ import VM from '@scratch/scratch-vm';
 
 import styles from './html5-preview.css';
 
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 
 const buildPreviewDocument = (html, css) => {
     const safeCSS = String(css).replace(/<\/style/gi, '<\\/style');
