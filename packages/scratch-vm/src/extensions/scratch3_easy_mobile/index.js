@@ -118,13 +118,21 @@ class Scratch3EasyMobile {
     }
 
     _press (id) {
-        const control = this.controls.find(item => item.name === id || item.id === id);
-        if (!control) return;
+        let control = this.controls.find(item => item.name === id || item.id === id);
+        let key = control && control.key;
+        if (!control) {
+            const split = id.lastIndexOf(':');
+            const parent = split > -1 && this.controls.find(item => item.type === 'dpad' && item.name === id.slice(0, split));
+            const direction = split > -1 ? id.slice(split + 1) : '';
+            if (!parent || !['up', 'down', 'left', 'right'].includes(direction)) return;
+            control = parent;
+            key = direction + ' arrow';
+        }
         if (control.type === 'button' && control.mode === 'click') {
-            this.runtime.ioDevices.keyboard.postData({key: control.key, isDown: true});
-            this.runtime.ioDevices.keyboard.postData({key: control.key, isDown: false});
-        } else if (control.key) {
-            this._setKey(id, true);
+            this.runtime.ioDevices.keyboard.postData({key, isDown: true});
+            this.runtime.ioDevices.keyboard.postData({key, isDown: false});
+        } else if (key) {
+            this.runtime.ioDevices.keyboard.postData({key, isDown: true});
         }
         this.states[id] = true;
         this.runtime.startHats('easymobile_whenButtonPressed', {NAME: id});
@@ -132,7 +140,14 @@ class Scratch3EasyMobile {
 
     _release (id) {
         const control = this.controls.find(item => item.name === id || item.id === id);
-        if (control && control.key && control.mode !== 'click') this._setKey(id, false);
+        let key = control && control.key;
+        if (!control) {
+            const split = id.lastIndexOf(':');
+            const parent = split > -1 && this.controls.find(item => item.type === 'dpad' && item.name === id.slice(0, split));
+            const direction = split > -1 ? id.slice(split + 1) : '';
+            if (parent && ['up', 'down', 'left', 'right'].includes(direction)) key = direction + ' arrow';
+        }
+        if (key) this.runtime.ioDevices.keyboard.postData({key, isDown: false});
         this.states[id] = false;
     }
 
