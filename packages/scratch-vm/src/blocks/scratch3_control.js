@@ -38,7 +38,9 @@ class Scratch3ControlBlocks {
             control_get_counter: this.getCounter,
             control_incr_counter: this.incrCounter,
             control_clear_counter: this.clearCounter,
-            control_all_at_once: this.allAtOnce
+            control_all_at_once: this.allAtOnce,
+            control_restartproject: this.restartProject,
+            control_stop_if: this.stopIf
         };
     }
 
