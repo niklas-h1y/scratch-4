@@ -58,8 +58,17 @@ import mathToolsIconURL from './math-tools/math-tools.svg';
 import dataIconURL from './data/data.svg';
 import presentationIconURL from './presentation/presentation.svg';
 import cubix3dIconURL from './cubix3d/cubix3d.svg';
+import raycastingIconURL from './raycasting/raycasting.svg';
 
 export default [
+    {
+        name: 'Raycasting',
+        extensionId: 'raycasting',
+        iconURL: raycastingIconURL,
+        insetIconURL: raycastingIconURL,
+        description: 'Build 2.5D maze games with grid maps, wall collision, player movement, and a raycast 3D view.',
+        featured: true
+    },
     {
         name: 'Cubix 3D',
         extensionId: 'cubix3d',
