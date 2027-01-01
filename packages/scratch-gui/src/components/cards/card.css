@@ -148,7 +148,7 @@ body .card-container {
     background-color: $ui-black-transparent;
 }
 
-.remove-button, .all-button {
+.skip-button {\n    cursor: pointer;\n    color: white;\n    padding: 0.55rem 0.65rem;\n    margin-right: 0.25rem;\n    border: 1px solid rgba(255, 255, 255, 0.65) !important;\n    border-radius: 0.25rem;\n    font-size: 0.7rem;\n    font-weight: bold;\n}\n\n.skip-button:hover {\n    background-color: $ui-black-transparent;\n}\n\n.step-description {\n    max-width: 430px;\n    margin: 0 1.25rem 0.85rem;\n    color: $text-primary;\n    font-size: 0.82rem;\n    line-height: 1.4;\n    text-align: left;\n}\n\n.remove-button, .all-button {
     cursor: pointer;
     color: white;
     display: flex;
