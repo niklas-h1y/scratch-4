@@ -59,8 +59,17 @@ import dataIconURL from './data/data.svg';
 import presentationIconURL from './presentation/presentation.svg';
 import cubix3dIconURL from './cubix3d/cubix3d.svg';
 import raycastingIconURL from './raycasting/raycasting.svg';
+import easyMobileIconURL from './easy-mobile/easy-mobile.svg';
 
 export default [
+    {
+        name: 'Easy Mobile',
+        extensionId: 'easymobile',
+        iconURL: easyMobileIconURL,
+        insetIconURL: easyMobileIconURL,
+        description: 'Create touch and mouse controls, including buttons, D-pads, and joysticks, with keyboard key mapping.',
+        featured: true
+    },
     {
         name: 'Raycasting',
         extensionId: 'raycasting',
