@@ -40,7 +40,9 @@ class Scratch3ControlBlocks {
             control_clear_counter: this.clearCounter,
             control_all_at_once: this.allAtOnce,
             control_restartproject: this.restartProject,
-            control_stop_if: this.stopIf
+            control_stop_if: this.stopIf,
+            control_pause_scripts: this.pauseScripts,
+            control_resume_scripts: this.resumeScripts
         };
     }
 
@@ -54,6 +56,14 @@ class Scratch3ControlBlocks {
 
     restartProject () {
         this.runtime.greenFlag();
+    }
+
+    pauseScripts () {
+        this.runtime.pauseAllScripts();
+    }
+
+    resumeScripts () {
+        this.runtime.resumeAllScripts();
     }
 
     stopIf (args, util) {
