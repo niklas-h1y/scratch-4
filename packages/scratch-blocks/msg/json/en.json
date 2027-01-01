@@ -4,6 +4,8 @@
   "CONTROL_IF": "if %1 then",
   "CONTROL_ELSE": "else",
   "CONTROL_RESTARTPROJECT": "restart project",
+  "CONTROL_PAUSE_SCRIPTS": "pause other scripts",
+  "CONTROL_RESUME_SCRIPTS": "resume scripts",
   "CONTROL_STOP_IF": "if %1, stop this script",
   "CONTROL_STOP": "stop",
   "CONTROL_STOP_ALL": "all",
