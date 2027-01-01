@@ -67,6 +67,15 @@ class Scratch3Cubix3D {
                     H: {type: ArgumentType.NUMBER, defaultValue: 10},
                     V: {type: ArgumentType.NUMBER, defaultValue: 0}
                 }},
+                {opcode: 'setCameraRotation', blockType: BlockType.COMMAND, text: 'set 3D camera rotation horizontal [H] vertical [V]', arguments: {
+                    H: {type: ArgumentType.NUMBER, defaultValue: -31.5},
+                    V: {type: ArgumentType.NUMBER, defaultValue: 20}
+                }},
+                {opcode: 'changeCameraRotation', blockType: BlockType.COMMAND, text: 'change 3D camera rotation horizontal [H] vertical [V]', arguments: {
+                    H: {type: ArgumentType.NUMBER, defaultValue: 10},
+                    V: {type: ArgumentType.NUMBER, defaultValue: 0}
+                }},
+                {opcode: 'resetCamera', blockType: BlockType.COMMAND, text: 'reset 3D camera'},
                 {opcode: 'placeSpriteAtObject', blockType: BlockType.COMMAND, text: 'place sprite [SPRITE] at 3D object [ID]', arguments: {
                     SPRITE: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: 'Cubie'},
                     ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
@@ -224,6 +233,21 @@ class Scratch3Cubix3D {
     orbitCamera (args) {
         this.camera.yaw += Cast.toNumber(args.H) * Math.PI / 180;
         this.camera.pitch = Math.max(-1.35, Math.min(1.35, this.camera.pitch + Cast.toNumber(args.V) * Math.PI / 180));
+        this._publish();
+    }
+
+    setCameraRotation (args) {
+        this.camera.yaw = Cast.toNumber(args.H) * Math.PI / 180;
+        this.camera.pitch = Math.max(-1.35, Math.min(1.35, Cast.toNumber(args.V) * Math.PI / 180));
+        this._publish();
+    }
+
+    changeCameraRotation (args) {
+        this.orbitCamera(args);
+    }
+
+    resetCamera () {
+        this.camera = {yaw: -0.55, pitch: 0.35, zoom: 1};
         this._publish();
     }
 
