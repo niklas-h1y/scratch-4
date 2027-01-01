@@ -5,6 +5,7 @@ const Cast = require('../../util/cast');
 class Scratch3Cubix3D {
     constructor (runtime) {
         this.runtime = runtime;
+        this.runtime.cubix3D = this;
         this.objects = {};
         this.nextId = 1;
         this.camera = {yaw: -0.55, pitch: 0.35, zoom: 1};
@@ -82,6 +83,10 @@ class Scratch3Cubix3D {
                     SPRITE: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: 'Cubie'},
                     ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
                 }},
+                {opcode: 'spriteCollidesObject', blockType: BlockType.BOOLEAN, text: 'sprite [SPRITE] collides with 3D object [ID]?', arguments: {
+                    SPRITE: {type: ArgumentType.STRING, menu: 'spriteMenu', defaultValue: 'Cubie'},
+                    ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
+                }},
                 {opcode: 'objectExists', blockType: BlockType.BOOLEAN, text: '3D object [ID] exists?', arguments: {
                     ID: {type: ArgumentType.STRING, defaultValue: 'myObject'}
                 }},
@@ -146,6 +151,10 @@ class Scratch3Cubix3D {
         const halfHeight = Math.max(radius, spriteHeight * 0.25);
         return Math.abs(sprite.x - position.x) <= radius + halfWidth &&
             Math.abs(sprite.y - position.y) <= radius + halfHeight;
+    }
+
+    spriteCollidesObject (args) {
+        return this.spriteTouchingObject(args);
     }
 
     createObject (args) {
