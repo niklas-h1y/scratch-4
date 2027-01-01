@@ -114,11 +114,52 @@ class Scratch3Raycasting {
     setMap (args) {
         const selectedName = Cast.toString(args.MAP);
         const sourceSprite = this.runtime.getSpriteTargetByName(selectedName);
-        if (sourceSprite && typeof sourceSprite.setVisible === 'function') {
+        if (sourceSprite && typeof sourceSprite.isTouchingScratchPoint === 'function' &&
+            typeof sourceSprite.getBounds === 'function') {
+            const bounds = sourceSprite.getBounds();
+            if (!bounds || bounds.right <= bounds.left || bounds.top <= bounds.bottom) return;
+
+            // Sample the actual rendered costume silhouette before hiding the source sprite.
+            // Each sampled opaque point becomes a solid raycasting cell.
+            const cellSize = Math.max(
+                2,
+                (bounds.right - bounds.left) / 96,
+                (bounds.top - bounds.bottom) / 96
+            );
+            const columns = Math.max(1, Math.ceil((bounds.right - bounds.left) / cellSize));
+            const rows = Math.max(1, Math.ceil((bounds.top - bounds.bottom) / cellSize));
+            const sampledMap = [];
+            const emptyCells = [];
+            for (let row = 0; row < rows; row++) {
+                let line = '';
+                const sampleY = bounds.top - (row + 0.5) * cellSize;
+                for (let column = 0; column < columns; column++) {
+                    const sampleX = bounds.left + (column + 0.5) * cellSize;
+                    const solid = sourceSprite.isTouchingScratchPoint(sampleX, sampleY);
+                    line += solid ? '1' : '0';
+                    if (!solid) emptyCells.push({x: column + 0.5, y: row + 0.5});
+                }
+                sampledMap.push(line);
+            }
+            if (!emptyCells.length) return;
+
+            this.map = sampledMap;
+            // Start the raycasting player in the nearest available empty cell.
+            const centerX = columns / 2;
+            const centerY = rows / 2;
+            emptyCells.sort((a, b) =>
+                ((a.x - centerX) ** 2 + (a.y - centerY) ** 2) -
+                ((b.x - centerX) ** 2 + (b.y - centerY) ** 2)
+            );
+            this.player.x = emptyCells[0].x;
+            this.player.y = emptyCells[0].y;
             this.sourceSpriteName = selectedName;
             sourceSprite.setVisible(false);
+            this.castRays();
             return;
         }
+
+        // Text-map fallback remains available for manually entered grid maps.
         const rows = selectedName.split(/[\\/\\n]+/).map(row => row.trim()).filter(row => row.length);
         if (!rows.length) return;
         const width = Math.max(...rows.map(row => row.length));
