@@ -28,6 +28,7 @@ class Cubix3DPreview extends React.Component {
         };
         this.canvas = null;
         this.handleUpdate = this.handleUpdate.bind(this);
+        this.handleExtensionAdded = this.handleExtensionAdded.bind(this);
         this.draw = this.draw.bind(this);
         this.resizeObserver = null;
     }
