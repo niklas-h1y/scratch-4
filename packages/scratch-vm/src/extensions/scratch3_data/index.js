@@ -13,7 +13,7 @@ class Scratch3Data {
         this.runtime.emit('CUBIX_DATA_UPDATE', JSON.parse(JSON.stringify(this.tables)));
     }
     getInfo () {
-        return {id: 'data', name: 'Data & Spreadsheet', color1: '#168A72', color2: '#11745F', color3: '#0B5949',
+        return {id: 'cubixdata', name: 'Data & Spreadsheet', color1: '#168A72', color2: '#11745F', color3: '#0B5949',
             blocks: [
                 {opcode: 'createTable', blockType: BlockType.COMMAND, text: 'create table [ID]', arguments: {ID: {type: ArgumentType.STRING, defaultValue: 'classData'}}},
                 {opcode: 'setCell', blockType: BlockType.COMMAND, text: 'set table [ID] cell row [ROW] column [COL] to [VALUE]', arguments: {ID: {type: ArgumentType.STRING, defaultValue: 'classData'}, ROW: {type: ArgumentType.NUMBER, defaultValue: 1}, COL: {type: ArgumentType.NUMBER, defaultValue: 1}, VALUE: {type: ArgumentType.STRING, defaultValue: 'Value'}}},
