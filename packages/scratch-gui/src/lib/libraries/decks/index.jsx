@@ -72,9 +72,9 @@ export default {
         steps: [
             step('game.coin', 'Add a Coin sprite', 'Choose a new sprite from the sprite library and name it “Coin”. Place it somewhere on the stage, away from your player.'),
             step('game.score', 'Create a Score variable', 'Choose Variables → Make a Variable. Name it “Score” and make it for all sprites. Set Score to 0 when the green flag is clicked.'),
-            step('game.collect', 'Detect the player touching Coin', 'Select the player sprite. Inside its forever loop, add an IF with “touching Coin?” from Sensing as the condition.'),
-            step('game.increment', 'Increase the score', 'Inside that IF, add “change Score by 1”. Then move the Coin to a new random position so it can be collected again.'),
-            step('game.coinSetup', 'Make the Coin collectible', 'On the Coin sprite, use “when green flag clicked” → “show”. To prevent repeated points while the player stays on it, hide the Coin when collected and show it again after moving it.'),
+            step('game.collect', 'Let the Coin detect the player', 'Select the Coin sprite. Connect “when green flag clicked” to “show”, then add a “forever” loop with an IF using the Sensing block “touching Player?”.'),
+            step('game.increment', 'Increase the score and move the Coin', 'Inside the IF, add “change Score by 1” and “go to random position”. The Coin moves away immediately, ready to be collected again.'),
+            step('game.coinSetup', 'Avoid collecting the same Coin repeatedly', 'Keep the IF and both action blocks inside the Coin sprite’s forever loop. Moving the Coin after each touch prevents the same overlap from adding points every frame.'),
             step('game.play', 'Play your first collection game', 'Click the green flag. Move with W, A, S, D and collect the Coin. Each collection should increase Score by 1!')
         ],
         urlId: 'cubix-game-variables'
