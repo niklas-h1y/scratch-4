@@ -82,6 +82,18 @@ Blockly.Blocks.event_whenflagclicked = {
   },
 }
 
+Blockly.Blocks.event_whenstoppressed = {
+  /**
+   * Block for when the Stop button is clicked.
+   */
+  init: function (this: Blockly.Block) {
+    this.jsonInit({
+      message0: Blockly.Msg.EVENT_WHENSTOPPRESSED,
+      extensions: ['colours_event', 'shape_hat'],
+    })
+  },
+}
+
 Blockly.Blocks.event_whenthisspriteclicked = {
   /**
    * Block for when this sprite clicked.
