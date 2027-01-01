@@ -64,7 +64,7 @@ class Scratch3EasyBluetooth {
 
     async connect (args) {
         this.error = '';
-        if (!navigator.bluetooth) {
+        if (typeof navigator === 'undefined' || !navigator.bluetooth) {
             this.error = 'Web Bluetooth is not available in this browser. Try Chrome or Edge on Android or desktop.';
             return;
         }
