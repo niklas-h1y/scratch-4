@@ -523,6 +523,11 @@ const sensing = function (isInitialSetup, isStage, targetId, colors) {
                     <shadow type="colour_picker"/>
                 </value>
             </block>
+            <block type="sensing_touchingcolor">
+                <value name="COLOR">
+                    <shadow type="text"><field name="TEXT">#ff0000</field></shadow>
+                </value>
+            </block>
             <block type="sensing_coloristouchingcolor">
                 <value name="COLOR">
                     <shadow type="colour_picker"/>
@@ -552,6 +557,11 @@ const sensing = function (isInitialSetup, isStage, targetId, colors) {
         <block type="sensing_keypressed">
             <value name="KEY_OPTION">
                 <shadow type="sensing_keyoptions"/>
+            </value>
+        </block>
+        <block type="sensing_keypressed">
+            <value name="KEY_OPTION">
+                <shadow type="text"><field name="TEXT">enter</field></shadow>
             </value>
         </block>
         <block type="sensing_mousedown"/>
