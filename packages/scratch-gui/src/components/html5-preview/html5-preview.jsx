@@ -4,15 +4,14 @@ import VM from '@scratch/scratch-vm';
 
 import styles from './html5-preview.css';
 
-const escapeHTML = value => String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-const buildPreviewDocument = (html, css, title) => {
-    const safeCSS = String(css).replace(/<\\/style/gi, '<\\\\/style');
+const buildPreviewDocument = (html, css) => {
+    const safeCSS = String(css).replace(/<\/style/gi, '<\\/style');
     return `<!doctype html>
 <html>
 <head>
