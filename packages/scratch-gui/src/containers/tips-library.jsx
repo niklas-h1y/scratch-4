@@ -139,6 +139,7 @@ class TipsLibrary extends React.PureComponent {
             this.evaluate();
         };
         this.props.vm?.runtime?.on('PROJECT_START', this.flagListener);
+        this.poll = window.setInterval(this.evaluate, 300);
     }
     componentDidUpdate (prevProps) {
         if (prevProps.vm !== this.props.vm) {
@@ -151,6 +152,7 @@ class TipsLibrary extends React.PureComponent {
         }
         this.props.vm?.runtime?.removeListener('PROJECT_START', this.flagListener);
         this.props.vm?.removeListener('targetsUpdate', this.evaluate);
+        window.clearInterval(this.poll);
         delete window.__cubixTutorialVM;
     }
     attachWorkspace () {
