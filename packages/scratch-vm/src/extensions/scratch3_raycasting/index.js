@@ -112,7 +112,14 @@ class Scratch3Raycasting {
     }
 
     setMap (args) {
-        const rows = Cast.toString(args.MAP).split(/[\/\n]+/).map(row => row.trim()).filter(row => row.length);
+        const selectedName = Cast.toString(args.MAP);
+        const sourceSprite = this.runtime.getSpriteTargetByName(selectedName);
+        if (sourceSprite && typeof sourceSprite.setVisible === 'function') {
+            this.sourceSpriteName = selectedName;
+            sourceSprite.setVisible(false);
+            return;
+        }
+        const rows = selectedName.split(/[\\/\\n]+/).map(row => row.trim()).filter(row => row.length);
         if (!rows.length) return;
         const width = Math.max(...rows.map(row => row.length));
         this.map = rows.map(row => row.padEnd(width, '1'));
