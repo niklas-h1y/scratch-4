@@ -24,6 +24,7 @@ const builtinExtensions = {
     cubix3d: () => require('../extensions/scratch3_3d'),
     raycasting: () => require('../extensions/scratch3_raycasting'),
     easymobile: () => require('../extensions/scratch3_easy_mobile'),
+    easybluetooth: () => require('../extensions/scratch3_easy_bluetooth'),
     mathtools: () => require('../extensions/scratch3_math_tools'),
     wedo2: () => require('../extensions/scratch3_wedo2'),
     music: () => require('../extensions/scratch3_music'),
