@@ -544,6 +544,7 @@ const GUIComponent = props => {
                             element="aside"
                         >
                             <StageWrapper
+                                showHTML5Preview
                                 isFullScreen={isFullScreen}
                                 isRendererSupported={isRendererSupported}
                                 isRtl={isRtl}
