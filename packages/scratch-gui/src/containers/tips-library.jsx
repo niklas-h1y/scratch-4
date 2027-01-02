@@ -6,21 +6,64 @@ import styles from './tips-library.css';
 import {closeTipsLibrary} from '../reducers/modals';
 
 const hasType = (blocks, type) => blocks.some(block => block.type === type);
-const descendants = block => block && block.getDescendants ? block.getDescendants(false) : [];
+const descendants = block => {
+    if (!block) return [];
+    if (typeof block.getDescendants === 'function') {
+        const found = block.getDescendants(false) || [];
+        if (found.length > 1) return found;
+    }
+    const found = [block];
+    const visit = parent => {
+        (parent.inputList || []).forEach(input => {
+            const child = typeof parent.getInputTargetBlock === 'function' ?
+                parent.getInputTargetBlock(input.name) : null;
+            if (child && found.indexOf(child) === -1) {
+                found.push(child);
+                visit(child);
+            }
+        });
+        if (typeof parent.getNextBlock === 'function') {
+            const next = parent.getNextBlock();
+            if (next && found.indexOf(next) === -1) {
+                found.push(next);
+                visit(next);
+            }
+        }
+    };
+    visit(block);
+    return found;
+};
 const hasNested = (blocks, parentType, childType) => blocks.some(block =>
     block.type === parentType && descendants(block).some(child => child.type === childType)
 );
-const keyName = block => String(
-    block.getFieldValue('KEY_OPTION') || block.getFieldValue('KEY') || ''
-).toLowerCase();
+const keyName = block => {
+    if (!block) return '';
+    const values = ['KEY_OPTION', 'KEY', 'KEY_NAME'].map(name => {
+        try {
+            return block.getFieldValue(name);
+        } catch (e) {
+            return '';
+        }
+    });
+    (block.inputList || []).forEach(input => (input.fieldRow || []).forEach(field => {
+        if (field && typeof field.getValue === 'function') values.push(field.getValue());
+    }));
+    return values.filter(value => value !== null && value !== undefined).join(' ').toLowerCase();
+};
 const hasKeyCondition = (blocks, key) => blocks.some(block =>
     block.type === 'sensing_keypressed' && keyName(block).indexOf(key) !== -1
 );
-const hasIfForKey = (blocks, key, actionType) => blocks.some(block =>
-    block.type === 'control_if' &&
-    descendants(block).some(child => child.type === 'sensing_keypressed' && keyName(child).indexOf(key) !== -1) &&
-    descendants(block).some(child => child.type === actionType)
-);
+const hasIfForKey = (blocks, key, actionType) => blocks.some(block => {
+    if (block.type !== 'control_if') return false;
+    const nested = descendants(block);
+    const condition = typeof block.getInputTargetBlock === 'function' ?
+        block.getInputTargetBlock('CONDITION') : null;
+    const keyMatches = nested.some(child =>
+        child.type === 'sensing_keypressed' && keyName(child).indexOf(key) !== -1
+    ) || (condition && condition.type === 'sensing_keypressed' &&
+        keyName(condition).indexOf(key) !== -1);
+    return keyMatches && nested.some(child => child.type === actionType);
+});
 const workspaceIsUsable = workspace => Boolean(workspace &&
     (typeof workspace.isDisposed !== 'function' || !workspace.isDisposed()) &&
     typeof workspace.getAllBlocks === 'function'
