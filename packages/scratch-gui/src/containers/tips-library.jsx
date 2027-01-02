@@ -268,7 +268,7 @@ class TipsLibrary extends React.PureComponent {
                     {this.state.complete ? '✓ Schritt geschafft – sehr gut!' : 'Warte auf deine Blöcke im Editor …'}
                 </div>
                 <div className={styles.footer}>
-                    <button className={styles.secondaryButton} onClick={this.back} disabled={this.state.lesson === 0 && this.state.step === 0} onClick={this.backToSelection}>Zur Übersicht</button>
+                    <button className={styles.secondaryButton} onClick={this.backToSelection}>Zur Übersicht</button>
                     <div className={styles.footerRight}>
                         {lesson.skip ? <button className={styles.skipButton} onClick={this.skip}>Lektion überspringen</button> : null}
                         <button className={styles.nextButton} onClick={this.next} disabled={!this.state.complete}>
