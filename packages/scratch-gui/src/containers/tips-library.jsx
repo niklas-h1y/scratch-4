@@ -21,9 +21,13 @@ const hasIfForKey = (blocks, key, actionType) => blocks.some(block =>
     descendants(block).some(child => child.type === 'sensing_keypressed' && keyName(child).indexOf(key) !== -1) &&
     descendants(block).some(child => child.type === actionType)
 );
+const workspaceIsUsable = workspace => Boolean(workspace &&
+    (typeof workspace.isDisposed !== 'function' || !workspace.isDisposed()) &&
+    typeof workspace.getAllBlocks === 'function'
+);
 const allBlocks = () => {
     const workspace = window.__cubixTutorialWorkspace;
-    return workspace && !workspace.isDisposed() ? workspace.getAllBlocks(false) : [];
+    return workspaceIsUsable(workspace) ? workspace.getAllBlocks(false) : [];
 };
 const lessonData = [
     {
@@ -160,7 +164,7 @@ class TipsLibrary extends React.PureComponent {
         if (this.workspace) this.workspace.addChangeListener(this.handleWorkspaceEvent);
     }
     handleWorkspaceEvent () {
-        if (!this.workspace || this.workspace.isDisposed()) {
+        if (!workspaceIsUsable(this.workspace)) {
             this.workspace = window.__cubixTutorialWorkspace;
             if (this.workspace) this.workspace.addChangeListener(this.handleWorkspaceEvent);
         }
