@@ -21,6 +21,7 @@ import {
 import CardsComponent from '../components/cards/cards.jsx';
 import {loadImageData} from '../lib/libraries/decks/translate-image.js';
 import {selectAnalyticsEventHandler} from '../lib/analytics';
+import {PLATFORM} from '../lib/platform';
 
 class Cards extends React.Component {
     constructor (props) {
